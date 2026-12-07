@@ -8,9 +8,6 @@
 <title>enCAGE — Predict protein compatibility with apoferritin nanocages.</title>
 <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}" />
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
@@ -45,8 +42,8 @@
   <div class="hero-inner">
     <h1 class="hero-title">Predict <span class="grad-word">ferritin</span> encapsulation<br>from protein structure</h1>
     <p class="hero-sub">
-      enCAGE uses experimentally derived, descriptor-guided rules to predict whether
-      your protein is compatible with apoferritin encapsulation.
+      Give enCAGE a PDB structure and it predicts which cargo–apoferritin assembly
+      regime your protein is likely to follow, and why.
     </p>
     <p class="hero-pill">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-11V2"/><path d="M9 2h6"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="9.3" cy="18.4" r="0.9" fill="currentColor" stroke="none"/></svg>
@@ -57,37 +54,12 @@
 
 <main class="wrap">
 
-  <section class="how-it-works">
-    <h2>How enCAGE works</h2>
-    <p class="how-it-works-sub">Three key descriptors drive our prediction of encapsulation outcome.</p>
-    <div class="steps-row">
-      <div class="step-card step-blue">
-        <span class="icon"><img src="{{ url_for('static', filename='icon-structure-aware.png') }}" alt="" width="40" height="40" /></span>
-        <p class="step-title">1. Size &amp; Shape</p>
-        <p class="step-desc">We assess the protein's dimensions and shape to determine if it can physically fit inside the ferritin cavity.</p>
-      </div>
-      <span class="step-arrow" aria-hidden="true">›</span>
-      <div class="step-card step-green">
-        <span class="icon"><img src="{{ url_for('static', filename='icon-charge-informed.png') }}" alt="" width="40" height="40" /></span>
-        <p class="step-title">2. Surface Charge</p>
-        <p class="step-desc">We evaluate electrostatic compatibility between the protein surface and the negatively charged ferritin interior.</p>
-      </div>
-      <span class="step-arrow" aria-hidden="true">›</span>
-      <div class="step-card step-orange">
-        <span class="icon"><img src="{{ url_for('static', filename='icon-descriptor-guided.png') }}" alt="" width="40" height="40" /></span>
-        <p class="step-title">3. Prediction Engine</p>
-        <p class="step-desc">Our descriptor-guided rules integrate size and charge to predict the most likely encapsulation outcome.</p>
-      </div>
-    </div>
-    <a class="methodology-link" href="{{ url_for('about') }}">Learn more about our methodology</a>
-  </section>
-
   <section class="card tool-card" id="inputCard">
     <div class="tool-card-header">
       <span class="tool-card-header-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
-      <h2>Upload your protein structure</h2>
+      <h2>Analyse a protein cargo</h2>
     </div>
 
     <div class="tool-columns">
@@ -121,16 +93,35 @@
         </p>
         <select class="text-input" id="exampleSelect">
           <option value="">Choose an example</option>
-          <option value="4CHA">α-Chymotrypsin</option>
-          <option value="1AO6" data-multidomain="true">Human serum albumin</option>
+          <option value="4CHA" data-chains="A,B,C">α-Chymotrypsin</option>
+          <option value="1AO6" data-multidomain="true" data-chains="A">Human serum albumin</option>
           <option value="1LYZ">Lysozyme</option>
         </select>
         <p class="tool-col-hint">Explore known outcomes</p>
       </div>
     </div>
 
+    <div class="tool-architecture">
+      <label class="field-label" for="multidomainInput">
+        Cargo architecture
+        <span class="field-optional">optional — only used if your cargo is bigger than the cavity</span>
+      </label>
+      <select class="text-input" id="multidomainInput">
+        <option value="">Not specified</option>
+        <option value="true">Multidomain or conformationally flexible</option>
+        <option value="false">Compact globular — single-domain, rigid</option>
+      </select>
+      <p class="hint">
+        This is the framework's third descriptor, <strong>structural organisation</strong>, and it
+        cannot be read off a single static structure — so you supply it. For cargo larger than the
+        ~8 nm cavity it decides between Regime II (accommodation through adaptive packing) and
+        predicted non-encapsulation. Left unspecified, oversized cargo is reported as unresolved
+        rather than guessed.
+      </p>
+    </div>
+
     <details class="advanced advanced--conditions">
-      <summary>Advanced settings</summary>
+      <summary>Advanced: thresholds and measured values</summary>
       <div class="field-grid">
         <div>
           <label class="field-label" for="phInput">pH</label>
@@ -146,17 +137,14 @@
       </p>
 
       <div>
-        <label class="field-label" for="multidomainInput">Multidomain / flexible?</label>
-        <select class="text-input" id="multidomainInput">
-          <option value="">Not specified (default)</option>
-          <option value="true">Yes — multidomain / flexible</option>
-          <option value="false">No — single-domain / rigid</option>
-        </select>
+        <label class="field-label" for="chainsInput">Chains</label>
+        <input class="text-input" id="chainsInput" type="text" placeholder="e.g. A, or A,B,C" autocomplete="off" />
       </div>
       <p class="hint">
-        Only consulted when the cargo is bigger than the ~8 nm cavity. Determines whether
-        oversized cargo is called Regime II (accommodation) or predicted non-encapsulation;
-        left unspecified, oversized cargo is flagged as unresolved rather than guessed.
+        A PDB entry often contains several copies of the same molecule. Leave blank to analyse
+        every chain in the file; name the chains that make up <strong>one functional protein</strong>
+        to match the published descriptors. For example 1AO6 holds two copies of serum albumin, so
+        chain <code>A</code> alone gives Dmax 9.3 nm rather than 11.8 nm for the pair.
       </p>
 
       <div class="advanced-grid">
@@ -176,9 +164,7 @@
       </p>
     </details>
 
-    <p class="help-hint">Need help? See the <a href="{{ url_for('about') }}">About page</a>.</p>
     <p class="error-msg hidden" id="errorMsg"></p>
-  </section>
 
   <div class="run-block">
     <button class="btn-primary btn-run" id="analyzeBtn">
@@ -191,9 +177,12 @@
     </p>
     <div class="loading hidden" id="loading">
       <div class="spinner"></div>
-      <p>Analyzing structure…</p>
+      <p>Analysing structure…</p>
     </div>
   </div>
+
+    <p class="help-hint">New to this? See <a href="{{ url_for('about') }}#results">what the regimes mean</a>.</p>
+  </section>
 
   <section class="result-section hidden" id="resultCard">
     <div class="result-content" id="resultContent">
@@ -201,8 +190,9 @@
 
         <div class="report-header">
           <div>
-            <p class="report-title">enCAGE Analysis Result</p>
+            <p class="report-title">enCAGE analysis result</p>
             <p class="report-id" id="reportId"></p>
+            <a class="report-help-link" href="{{ url_for('about') }}#results" target="_blank" rel="noopener">What does this mean?</a>
           </div>
           <button class="btn-report-download" id="downloadBtnTop">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0-4.5-4.5M12 16l4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19.5h16" stroke-linecap="round"/></svg>
@@ -219,6 +209,13 @@
             </div>
             <p class="report-margin-pill" id="reportMarginPill"></p>
             <p class="regime-blurb" id="regimeBlurb"></p>
+            <div class="unresolved-fix hidden" id="unresolvedFix">
+              <p>Is this cargo multidomain or conformationally flexible?</p>
+              <div class="unresolved-fix-actions">
+                <button type="button" class="btn-secondary" data-multidomain="true">Yes — re-run</button>
+                <button type="button" class="btn-secondary" data-multidomain="false">No, it's rigid — re-run</button>
+              </div>
+            </div>
             <h3 id="resultProtein">—</h3>
             <ul class="report-checklist" id="reportChecklist"></ul>
           </div>
@@ -229,35 +226,32 @@
         </div>
 
         <div class="report-section">
-          <p class="section-label">Why this prediction?</p>
+          <p class="section-label">Why this prediction? The three descriptors, in the order they are checked</p>
           <div class="why-grid">
             <div class="why-card">
-              <p class="why-card-title">Fit to cavity</p>
+              <p class="why-card-title"><span class="why-card-step">1</span> Electrostatic complementarity</p>
+              <div class="gauge-bar gauge-bar--charge">
+                <div class="gauge-marker" id="gaugeChargeMarker"></div>
+              </div>
+              <p class="why-stat"><span>Net charge (pH <span id="statPh">7.4</span>)</span><strong id="statCharge">—</strong></p>
+              <p class="why-stat"><span>Cationic threshold</span><strong id="statThreshold">—</strong></p>
+              <div class="why-note" id="chargeNote"></div>
+            </div>
+            <div class="why-card">
+              <p class="why-card-title"><span class="why-card-step">2</span> Steric compatibility</p>
               <div class="gauge-bar">
                 <div class="gauge-fill" id="gaugeCavityFill"></div>
                 <div class="gauge-marker" id="gaugeCavityMarker"></div>
               </div>
               <p class="why-stat"><span>Dmax</span><strong id="statDmax">—</strong></p>
-              <p class="why-stat"><span>Volume usage</span><strong id="statVolRatio">—</strong></p>
-              <p class="why-stat"><span>Shape (κ²)</span><strong id="statKappa">—</strong></p>
+              <p class="why-stat"><span>Cavity occupancy</span><strong id="statVolRatio">—</strong></p>
               <div class="why-note" id="cavityNote"></div>
             </div>
             <div class="why-card">
-              <p class="why-card-title">Surface compatibility</p>
-              <div class="gauge-bar gauge-bar--charge">
-                <div class="gauge-marker" id="gaugeChargeMarker"></div>
-              </div>
-              <p class="why-stat"><span>Net charge (pH <span id="statPh">7.4</span>)</span><strong id="statCharge">—</strong></p>
-              <p class="why-stat"><span>Threshold</span><strong id="statThreshold">—</strong></p>
-              <div class="why-note" id="chargeNote"></div>
-            </div>
-            <div class="why-card why-card--overall">
-              <p class="why-card-title">Overall assessment</p>
-              <div class="regime-badge" id="overallRegimeBadge">
-                <span class="regime-roman" id="overallRegimeRoman">I</span>
-                <span class="regime-text" id="overallRegimeText"></span>
-              </div>
-              <ul class="why-overall-list" id="overallList"></ul>
+              <p class="why-card-title"><span class="why-card-step">3</span> Structural organisation</p>
+              <p class="why-stat"><span>Architecture</span><strong id="statArchitecture">—</strong></p>
+              <p class="why-stat"><span>Shape anisotropy (κ²)</span><strong id="statKappa">—</strong></p>
+              <div class="why-note" id="architectureNote"></div>
             </div>
           </div>
         </div>
@@ -292,42 +286,6 @@
                 Notes
               </p>
               <p id="recNotes"></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="report-section">
-          <p class="section-label">How your protein compares to empirical thresholds</p>
-          <div class="thresholds-grid">
-            <div class="threshold-chart">
-              <p class="threshold-title">Cavity diameter (Dmax)</p>
-              <div class="threshold-bar">
-                <div class="threshold-zone zone-green" id="dmaxZoneGreen"></div>
-                <div class="threshold-zone zone-yellow" id="dmaxZoneYellow"></div>
-                <div class="threshold-zone zone-red" id="dmaxZoneRed"></div>
-                <div class="threshold-marker" id="dmaxMarker"><span id="dmaxMarkerValue"></span></div>
-              </div>
-              <div class="threshold-axis"><span>0</span><span id="dmaxAxisMax">8.0 nm</span></div>
-              <div class="threshold-legend">
-                <span><i class="legend-dot dot-green"></i>Excellent (&lt;6 nm)</span>
-                <span><i class="legend-dot dot-yellow"></i>Borderline (6–8 nm)</span>
-                <span><i class="legend-dot dot-red"></i>Too large (&gt;8 nm)</span>
-              </div>
-            </div>
-            <div class="threshold-chart">
-              <p class="threshold-title">Net charge (pH <span id="chargeAxisPh">7.4</span>)</p>
-              <div class="threshold-bar">
-                <div class="threshold-zone zone-green" id="chargeZoneGreen"></div>
-                <div class="threshold-zone zone-yellow" id="chargeZoneYellow"></div>
-                <div class="threshold-zone zone-red" id="chargeZoneRed"></div>
-                <div class="threshold-marker" id="chargeMarker"><span id="chargeMarkerValue"></span></div>
-              </div>
-              <div class="threshold-axis"><span id="chargeAxisMin">-10</span><span>0</span><span id="chargeAxisMax">+10</span></div>
-              <div class="threshold-legend">
-                <span><i class="legend-dot dot-green"></i>Favourable</span>
-                <span><i class="legend-dot dot-yellow"></i>Caution</span>
-                <span><i class="legend-dot dot-red"></i>Unfavourable</span>
-              </div>
             </div>
           </div>
         </div>
@@ -374,6 +332,45 @@
     </div>
   </section>
 
+  <section class="how-it-works">
+    <h2>The three descriptors</h2>
+    <p class="how-it-works-sub">
+      enCAGE evaluates them in this order — the first one that settles the call decides the outcome.
+    </p>
+    <div class="steps-row">
+      <div class="step-card step-green">
+        <span class="icon"><img src="{{ url_for('static', filename='icon-charge-informed.png') }}" alt="" width="40" height="40" /></span>
+        <p class="step-title">1. Electrostatic complementarity</p>
+        <p class="step-desc">
+          Net charge at pH 7.4, checked first because it can override everything else. A strongly
+          cationic surface is drawn to the negatively charged apoferritin subunits during
+          reassembly and forms coacervates instead of a loaded cage.
+        </p>
+      </div>
+      <span class="step-arrow" aria-hidden="true">›</span>
+      <div class="step-card step-blue">
+        <span class="icon"><img src="{{ url_for('static', filename='icon-structure-aware.png') }}" alt="" width="40" height="40" /></span>
+        <p class="step-title">2. Steric compatibility</p>
+        <p class="step-desc">
+          Maximum dimension (Dmax) and cavity occupancy against the apoferritin lumen — a sphere
+          roughly 8 nm across, 268 nm³ in volume. Charge-compatible cargo that fits is expected to
+          load cleanly.
+        </p>
+      </div>
+      <span class="step-arrow" aria-hidden="true">›</span>
+      <div class="step-card step-orange">
+        <span class="icon"><img src="{{ url_for('static', filename='icon-descriptor-guided.png') }}" alt="" width="40" height="40" /></span>
+        <p class="step-title">3. Structural organisation</p>
+        <p class="step-desc">
+          Compact globular, or multidomain and conformationally flexible? Consulted only for
+          oversized cargo, where adaptive packing during reassembly can still allow
+          accommodation — as it does for human serum albumin.
+        </p>
+      </div>
+    </div>
+    <a class="methodology-link" href="{{ url_for('about') }}">Read the full methodology</a>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -400,6 +397,11 @@
     </div>
   </div>
   <div class="footer-bottom">
+    <p class="footer-cite">
+      Li, H. &amp; Carmali, S. A descriptor-guided framework for protein encapsulation in
+      apoferritin nanocages. <em>Mol. Syst. Des. Eng.</em> 2026.
+      <a href="https://doi.org/10.1039/d6me00126b" target="_blank" rel="noopener">doi:10.1039/d6me00126b</a>
+    </p>
     <p>© 2026 Carmali Lab, School of Pharmacy, Queen's University Belfast.</p>
   </div>
 </footer>

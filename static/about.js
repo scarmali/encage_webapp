@@ -1,18 +1,21 @@
 (function () {
   var TITLES = {
     overview: "Overview — About enCAGE",
-    results: "Understanding Results — About enCAGE",
-    descriptors: "Descriptors — About enCAGE",
-    methods: "Methods — About enCAGE",
-    examples: "Examples — About enCAGE",
+    results: "Understanding results — About enCAGE",
+    methods: "Descriptors & methods — About enCAGE",
   };
-  var VALID = Object.keys(TITLES);
+  // Older links pointed at sections that have since been merged: #descriptors
+  // and #examples no longer exist on their own, so send them somewhere sensible
+  // instead of silently falling back to Overview.
+  var ALIASES = { descriptors: "methods", examples: "overview" };
+  var VALID = Object.keys(TITLES).concat(Object.keys(ALIASES));
   var navItems = document.querySelectorAll(".about-nav-item");
   var sections = document.querySelectorAll(".about-section");
 
   function showSection(id, opts) {
     opts = opts || {};
-    if (VALID.indexOf(id) === -1) id = "overview";
+    if (ALIASES[id]) id = ALIASES[id];
+    if (!TITLES[id]) id = "overview";
     navItems.forEach(function (item) {
       var active = item.dataset.section === id;
       item.classList.toggle("active", active);

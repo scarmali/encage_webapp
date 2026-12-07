@@ -20,11 +20,17 @@ It wraps the same descriptor logic as `ferritin_regime_predictor.py`
 (net charge at pH 7.4, Dmax, cavity volume ratio), refactored into
 `encage_core.py` so it can run behind a web API instead of the command line.
 
-`encage_core.py` is maintained in its own repository —
-[github.com/scarmali/encage](https://github.com/scarmali/encage) — which is the
-citable, archived version and the one to use if you want the library rather than
-the interface. The copy vendored here is kept in sync with it; make changes to the
-science upstream, not in this repo.
+`encage_core.py` is maintained at the **root of this repository**, which is the
+citable, archived version ([github.com/scarmali/encage](https://github.com/scarmali/encage))
+and the one to use if you want the library rather than the interface. The copy in
+this directory is a byte-identical vendored copy, not a second source of truth:
+make changes to the science in `../encage_core.py`, never here.
+
+The duplication is deliberate. The app deploys standalone — `Procfile` and
+`render.yaml` expect `app.py` and `encage_core.py` side by side at the deployment
+root — so the module has to sit next to `app.py` as well. `TestVendoredCopies` in
+`../tests/test_regression.py` fails if the two copies differ, so the drift cannot
+reach a release unnoticed.
 
 ### Keeping the vendored copy in sync
 
@@ -34,19 +40,24 @@ always checkable without diffing files:
 
 ```bash
 curl https://api.encage.app/api/health
-# {"encage_core_version": "0.1.0", "status": "ok"}
+# {"encage_core_version": "0.2.1", "status": "ok"}
 ```
 
-To pull in an upstream change:
+To ship a change to the science:
 
-1. In the upstream repo, bump `__version__` — minor/major if a prediction could
-   change for the same input, patch otherwise — and tag a release.
-2. Copy the new `encage_core.py` over the one here, commit, push. Render
-   redeploys automatically.
-3. Hit `/api/health` and confirm the version matches the upstream tag.
+1. Edit `../encage_core.py` — the root copy — and bump `__version__`:
+   minor/major if a prediction could change for the same input, patch otherwise.
+2. Re-sync this copy and confirm the tests agree:
 
-If the footer version lags behind the upstream release, the vendored copy is
-stale.
+```bash
+cp ../encage_core.py encage_core.py && (cd .. && python3 -m unittest discover -s tests)
+```
+
+3. Commit both copies together, then push. Render redeploys automatically.
+4. Hit `/api/health` and confirm the reported version matches.
+
+If the footer version lags behind the root module's `__version__`, this copy is
+stale — and CI will have said so before the deploy.
 
 ### The `multidomain` flag
 
@@ -72,6 +83,47 @@ shows it without a Roman numeral for that reason.
 The command-line `ferritin_regime_predictor.py` in the repo root implements the same
 branch and is kept in lockstep with `encage_core.py`. There, set the flag per protein
 via a `multidomain` column in `--overrides`, or globally with `--multidomain yes|no`.
+
+### Choosing chains
+
+A PDB entry often holds several copies of the same molecule in the asymmetric
+unit, and descriptors computed over all of them describe the crystal packing
+rather than the cargo. The manuscript retained "all chains corresponding to a
+single functional protein", so both `encage_core.analyze_pdb(..., chains=[...])`
+and the API's `chains` form field (`"A"`, or `"A,B,C"`) take a chain selection;
+blank means every chain in the file. It matters:
+
+| Input | Chains | Dmax | Manuscript |
+|---|---|---|---|
+| 1AO6 (HSA) | all (A+B) | 11.81 nm | — |
+| 1AO6 (HSA) | `A` | 9.27 nm | 9.3 nm |
+| 4CHA (CT) | all (two copies) | 7.29 nm | — |
+| 4CHA (CT) | `A,B,C` | 5.26 nm | 5.3 nm |
+
+The built-in examples in the web UI carry the right selection already.
+
+## Editing the frontend
+
+`frontend/` is the single source of truth. `templates/` and `static/` are
+generated from it — same markup, with Jinja `url_for()` calls for the
+single-service Flask deployment. After editing anything in `frontend/`, run:
+
+```bash
+cd webapp
+python3 sync_frontend.py
+```
+
+and commit the result. Editing `templates/` or `static/` by hand is how the two
+copies drift apart.
+
+### What counts as "the protein"
+
+Waters, ions and bound ligands are excluded from both the geometry and the net
+charge, matching the manuscript's methods. HETATM records that are covalently
+part of the chain are kept - selenomethionine and the like count normally, and
+GFP-type chromophores count towards the geometry while contributing no standard
+ionisable groups. `encage_core.is_protein_residue` is the single rule behind
+both descriptors, and is mirrored in the root `ferritin_regime_predictor.py`.
 
 ## What's different from the original script
 
@@ -202,17 +254,37 @@ webapp/
 ├── requirements.txt       # includes flask-cors, needed for the split (Option B) setup
 ├── Procfile               # for Render/Railway (Option A)
 ├── render.yaml            # Render service config
-├── templates/
-│   └── index.html         # frontend used ONLY when Flask serves it itself (Option A)
-├── static/
+├── sync_frontend.py       # regenerates templates/ and static/ from frontend/
+├── templates/             # GENERATED - do not edit by hand
+│   ├── index.html         # frontend used ONLY when Flask serves it itself (Option A)
+│   └── about.html
+├── static/                # GENERATED - do not edit by hand
 │   ├── style.css
 │   └── script.js
-└── frontend/              # standalone static frontend for Cloudflare Pages (Option B)
+└── frontend/              # source of truth; also the static site for Cloudflare Pages (Option B)
     ├── index.html
     ├── style.css
     ├── script.js
     └── config.js           # <- set window.ENCAGE_API_BASE to your Render URL here
 ```
+
+## Tests
+
+The regression suite lives in the parent repository and covers `encage_core.py`
+alongside the command-line script:
+
+```bash
+cd ..
+python3 -m unittest discover -s tests -v
+```
+
+Run it after touching `encage_core.py`, including after re-syncing the vendored
+copy from upstream.
+
+The suite also runs in CI (`.github/workflows/tests.yml`) on every push, alongside a
+job that re-runs `sync_frontend.py` and fails if `templates/` or `static/` differs
+from what is committed — so a frontend edit that was never synced is caught before
+it reaches Cloudflare or Render.
 
 ## Citation
 
@@ -232,6 +304,10 @@ DOIs for individual releases are listed on the Zenodo record.
   II calls especially as "worth testing", not certainty.
 - Net charge is estimated with a built-in Henderson-Hasselbalch calculation
   and typically differs from Prot pi by ~1-1.5 units; supply a Prot pi value
-  under Advanced options for the definitive call.
+  under Advanced options for the definitive call. The About page quotes the
+  manuscript's Prot pi values for the three calibration cargos, so a live run
+  will not reproduce them to the decimal.
+- Pick the chains of a single functional protein (see **Choosing chains**),
+  or the descriptors describe the crystallographic assembly instead.
 - Very large multi-chain assemblies may take a few seconds longer to process
   because of the grid volume estimate.

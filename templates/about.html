@@ -3,14 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="A guide to enCAGE — what it predicts, how the calculations work, and how it performs on known proteins." />
+<meta name="description" content="A guide to enCAGE — what it predicts, what the three descriptors mean, and how the calculations work." />
 <meta name="theme-color" content="#1e5faa" />
 <title>About — enCAGE</title>
 <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}" />
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
@@ -27,7 +24,7 @@
     <nav class="toolbar-nav">
       <a class="toolbar-link" href="{{ url_for('index') }}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>
-        <span class="label">Analyze a protein</span>
+        <span class="label">Analyse a protein</span>
       </a>
       <a class="toolbar-link" href="https://github.com/scarmali/encage" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.19c0 4.5 2.87 8.31 6.84 9.66.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.19C22 6.58 17.52 2 12 2Z"/></svg>
@@ -52,35 +49,21 @@
           <span class="about-nav-icon icon-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg></span>
           <span class="about-nav-text">
             <span class="about-nav-title">Overview</span>
-            <span class="about-nav-desc">What is enCAGE?</span>
+            <span class="about-nav-desc">What enCAGE does, and an example of each outcome</span>
           </span>
         </button>
         <button class="about-nav-item" data-section="results" type="button">
           <span class="about-nav-icon icon-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 9 12l4 3 7-7"/><circle cx="4" cy="17" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="13" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="20" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg></span>
           <span class="about-nav-text">
-            <span class="about-nav-title">Understanding Results</span>
+            <span class="about-nav-title">Understanding results</span>
             <span class="about-nav-desc">What does my prediction mean?</span>
-          </span>
-        </button>
-        <button class="about-nav-item" data-section="descriptors" type="button">
-          <span class="about-nav-icon icon-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="about-nav-text">
-            <span class="about-nav-title">Descriptors</span>
-            <span class="about-nav-desc">What are these numbers?</span>
           </span>
         </button>
         <button class="about-nav-item" data-section="methods" type="button">
           <span class="about-nav-icon icon-orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span>
           <span class="about-nav-text">
-            <span class="about-nav-title">Methods</span>
-            <span class="about-nav-desc">How are the calculations performed?</span>
-          </span>
-        </button>
-        <button class="about-nav-item" data-section="examples" type="button">
-          <span class="about-nav-icon icon-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5c2.5 2 2.5 4.5 0 6.5s-2.5 4.5 0 6.5 2.5 4.5 0 6"/><circle cx="12" cy="2.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="21.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-          <span class="about-nav-text">
-            <span class="about-nav-title">Examples</span>
-            <span class="about-nav-desc">What does enCAGE predict for known proteins?</span>
+            <span class="about-nav-title">Descriptors &amp; methods</span>
+            <span class="about-nav-desc">What the numbers are, and how they are calculated</span>
           </span>
         </button>
       </nav>
@@ -92,24 +75,20 @@
         <div class="card-body">
           <ul class="glance-list">
             <li>
-              <span class="glance-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 7v10l7 4 7-4V7Z"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>
-              <span><p class="glance-label">Purpose</p><p class="glance-value">Predict protein compatibility with apoferritin encapsulation</p></span>
-            </li>
-            <li>
               <span class="glance-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span><p class="glance-label">Input</p><p class="glance-value">PDB file or PDB ID</p></span>
+              <span><p class="glance-label">Input</p><p class="glance-value">A PDB file, or a 4-character PDB ID</p></span>
             </li>
             <li>
               <span class="glance-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h4" stroke-linecap="round"/></svg></span>
-              <span><p class="glance-label">Output</p><p class="glance-value">Prediction, descriptor values and mechanistic explanation</p></span>
+              <span><p class="glance-label">Output</p><p class="glance-value">The predicted assembly regime, the descriptor values behind it, and a CSV</p></span>
             </li>
             <li>
               <span class="glance-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
-              <span><p class="glance-label">Method</p><p class="glance-value">Descriptor-guided framework (calibrated on experimental data)</p></span>
+              <span><p class="glance-label">Calibrated for</p><p class="glance-value">Equine apoferritin, pH-cycled disassembly and reassembly</p></span>
             </li>
             <li>
               <span class="glance-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l4 2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span><p class="glance-label">Runtime</p><p class="glance-value">Typically &lt; 30 seconds</p></span>
+              <span><p class="glance-label">Runtime</p><p class="glance-value">Typically under 30 seconds</p></span>
             </li>
           </ul>
         </div>
@@ -122,16 +101,17 @@
             Scientific basis
           </p>
           <p class="citation-text">
-            enCAGE implements the descriptor-guided framework described in Li, H. and Carmali, S.,
-            <em>A Descriptor-Guided Framework for Protein Encapsulation in Apoferritin Nanocages</em>.
+            enCAGE implements the descriptor-guided framework published in Li, H. and Carmali, S.,
+            <em>A descriptor-guided framework for protein encapsulation in apoferritin nanocages</em>,
+            <em>Molecular Systems Design &amp; Engineering</em>, 2026.
           </p>
           <p class="citation-meta">
-            Cite the software: Li, H. and Carmali, S. enCAGE: Cargo Assessment for Guided
-            Encapsulation. Zenodo. doi:
-            <a href="https://zenodo.org/records/21699918" target="_blank" rel="noopener">10.5281/zenodo.21699918</a>
+            Paper: <a href="https://doi.org/10.1039/d6me00126b" target="_blank" rel="noopener">doi:10.1039/d6me00126b</a><br />
+            Software: Li, H. and Carmali, S. enCAGE: Cargo Assessment for Guided Encapsulation.
+            Zenodo. <a href="https://zenodo.org/records/21699918" target="_blank" rel="noopener">doi:10.5281/zenodo.21699918</a>
           </p>
-          <a class="btn-citation" href="https://zenodo.org/records/21699918" target="_blank" rel="noopener">
-            View on Zenodo
+          <a class="btn-citation" href="https://doi.org/10.1039/d6me00126b" target="_blank" rel="noopener">
+            Read the paper
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -141,20 +121,23 @@
 
     <section class="main-panel">
 
+      <!-- ================= OVERVIEW ================= -->
       <div class="about-section" id="section-overview">
         <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Overview</span></p>
 
         <section class="overview-hero">
           <h1 class="page-title">Overview</h1>
-          <p class="overview-hero-sub">Predict protein compatibility with apoferritin nanocage encapsulation</p>
+          <p class="overview-hero-sub">Predicting how a protein cargo will assemble with apoferritin</p>
           <p class="overview-hero-lede">
-            enCAGE uses experimentally derived structural descriptors to estimate whether a
-            protein is likely to undergo productive encapsulation inside apoferritin.
+            Apoferritin comes apart at low pH and reassembles at neutral pH, trapping whatever cargo
+            is present. Whether a given protein ends up <em>inside</em> the cage depends on three of
+            its physicochemical properties. enCAGE reads those three off a structure and tells you
+            which assembly outcome to expect.
           </p>
           <div class="overview-pills">
             <span class="overview-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg>Descriptor-guided</span>
-            <span class="overview-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="m19.5 19.5-4.8-4.8" stroke-linecap="round"/></svg>Interpretable</span>
-            <span class="overview-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.6 8.3 10.4 16.5M16.4 8.3 13.6 16.5M8 7h8"/></svg>Browser-based</span>
+            <span class="overview-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="m19.5 19.5-4.8-4.8" stroke-linecap="round"/></svg>Explicit, adjustable thresholds</span>
+            <span class="overview-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.6 8.3 10.4 16.5M16.4 8.3 13.6 16.5M8 7h8"/></svg>Runs in the browser</span>
             <span class="overview-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 7v10l7 4 7-4V7Z"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>No uploads stored</span>
           </div>
         </section>
@@ -162,928 +145,107 @@
         <div class="challenge-grid">
           <div class="challenge-card challenge-blue">
             <span class="challenge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="12" r="8.5"/><rect x="8" y="8.5" width="9" height="7" rx="2" transform="rotate(14 12.5 12)"/></svg></span>
-            <p class="challenge-title">The challenge</p>
+            <p class="challenge-title">The problem</p>
             <p class="challenge-desc">
-              Loading proteins into ferritin nanocages is still largely empirical. A cargo must
-              be small enough to fit inside the ~8 nm cavity, yet compatible with the interior
-              surface charge to avoid non-productive interactions. These factors are difficult
-              to predict from sequence alone.
+              Cargo selection for ferritin nanocages is largely trial and error, and the ~8 nm
+              cavity is usually treated as the only constraint. But proteins larger than the cavity
+              have been loaded successfully, while others that fit comfortably fail to load at
+              all — so size alone does not explain the outcome.
             </p>
           </div>
           <div class="challenge-card challenge-green">
             <span class="challenge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.6"/><path d="M12 6.5 15 12H9Z"/><path d="M18.5 14 21 15.4v2.8L18.5 19.6 16 18.2v-2.8Z"/></svg></span>
             <p class="challenge-title">What enCAGE does</p>
             <p class="challenge-desc">
-              enCAGE analyses three physicochemical descriptors from a protein's 3D
-              structure — steric compatibility, electrostatic complementarity and structural
-              organisation — and applies a hierarchical decision framework calibrated on an
-              experimental cargo panel.
+              It computes three physicochemical descriptors from a single structure — electrostatic
+              complementarity, steric compatibility and structural organisation — and applies them
+              in a fixed order, so candidate cargo can be triaged before any bench work.
             </p>
           </div>
           <div class="challenge-card challenge-orange">
             <span class="challenge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h4" stroke-linecap="round"/></svg></span>
-            <p class="challenge-title">What you receive</p>
+            <p class="challenge-title">What you get back</p>
             <ul class="challenge-checklist">
-              <li>Compatibility classification (Regime I, II or III)</li>
-              <li>Descriptor values with interpretation</li>
-              <li>Mechanistic explanation</li>
-              <li>Downloadable report</li>
+              <li>One of three assembly regimes, or a predicted non-encapsulation</li>
+              <li>Each descriptor value against the threshold it was tested on</li>
+              <li>The reasoning behind the call, in plain language</li>
+              <li>Assays worth running next, and a CSV of everything</li>
             </ul>
           </div>
         </div>
 
+        <section class="category-section">
+          <p class="section-label">The three descriptors</p>
+          <p class="regime-section-lede">
+            These are evaluated in order, and the first one that settles the call decides the
+            outcome — which is why a strongly cationic protein never reaches the size check at all.
+          </p>
+          <div class="category-cards-grid">
+            <div class="category-card">
+              <span class="category-card-icon cat-orange"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
+              <span>
+                <p class="category-card-title">1. Electrostatic complementarity</p>
+                <p class="category-card-sub">Net charge at pH 7.4, against the negatively charged ferritin interior</p>
+              </span>
+            </div>
+            <div class="category-card">
+              <span class="category-card-icon cat-indigo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4l4 4L8 20Z"/><path d="m14 6 4 4M11 9l2 2M8 12l2 2" stroke-linecap="round"/></svg></span>
+              <span>
+                <p class="category-card-title">2. Steric compatibility</p>
+                <p class="category-card-sub">Maximum dimension and cavity occupancy, against an ~8 nm, 268 nm³ lumen</p>
+              </span>
+            </div>
+            <div class="category-card">
+              <span class="category-card-icon cat-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
+              <span>
+                <p class="category-card-title">3. Structural organisation</p>
+                <p class="category-card-sub">Compact globular, or multidomain and flexible enough to repack during reassembly</p>
+              </span>
+            </div>
+          </div>
+        </section>
+
         <section class="pipeline">
-          <h2>How enCAGE works</h2>
+          <h2>From structure to prediction</h2>
           <div class="pipeline-row">
             <div class="pipeline-step">
               <span class="pipeline-icon pipeline-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18 10 8l4 6 5-9"/><circle cx="5" cy="18" r="1.3" fill="currentColor" stroke="none"/><circle cx="10" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="14" r="1.3" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-              <p class="pipeline-title">Protein Structure</p>
-              <p class="pipeline-desc">Upload a PDB file or enter a PDB ID.</p>
+              <p class="pipeline-title">Protein structure</p>
+              <p class="pipeline-desc">Upload a PDB file, or enter a PDB ID and it is fetched from RCSB.</p>
             </div>
             <span class="pipeline-arrow" aria-hidden="true">→</span>
             <div class="pipeline-step">
               <span class="pipeline-icon pipeline-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <p class="pipeline-title">Descriptor Extraction</p>
-              <p class="pipeline-desc">Compute size, charge and structural organisation descriptors.</p>
+              <p class="pipeline-title">Descriptor extraction</p>
+              <p class="pipeline-desc">Heavy-atom geometry and sequence give the size, occupancy and charge values.</p>
             </div>
             <span class="pipeline-arrow" aria-hidden="true">→</span>
             <div class="pipeline-step">
               <span class="pipeline-icon pipeline-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5.5" r="2"/><circle cx="6" cy="18.5" r="2"/><circle cx="12" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M12 7.5v6M12 13.5 6 16.5M12 13.5v5M12 13.5l6 3" stroke-linecap="round"/></svg></span>
-              <p class="pipeline-title">Decision Framework</p>
-              <p class="pipeline-desc">Apply experimentally derived rules to determine the assembly regime.</p>
+              <p class="pipeline-title">Decision scheme</p>
+              <p class="pipeline-desc">Charge, then size, then structural organisation — the hierarchy from the paper.</p>
             </div>
             <span class="pipeline-arrow" aria-hidden="true">→</span>
             <div class="pipeline-step">
               <span class="pipeline-icon pipeline-orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 14v3M12 12v5M15.5 9.5V17" stroke-linecap="round"/></svg></span>
-              <p class="pipeline-title">Prediction Report</p>
-              <p class="pipeline-desc">Receive prediction, descriptor values and mechanistic explanation.</p>
+              <p class="pipeline-title">Report</p>
+              <p class="pipeline-desc">The predicted outcome, the evidence behind it, and what to test next.</p>
             </div>
           </div>
         </section>
-
-        <div class="callout-warning">
-          <span class="callout-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 20h20Z" stroke-linejoin="round"/><path d="M12 9v4.5" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-          <div>
-            <p class="callout-title">Important</p>
-            <p class="callout-text">
-              enCAGE is intended as a design-support tool rather than a validated classifier.
-              Predictions should be interpreted alongside experimental validation and other
-              considerations relevant to your system.
-            </p>
-          </div>
-        </div>
-
-        <div class="trust-bar foundation-grid">
-          <div class="trust-item">
-            <span class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-11V2"/><path d="M9 2h6"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="9.3" cy="18.4" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-            <div><p class="trust-title">Experimental foundation</p><p class="trust-sub">Calibrated on a panel of representative protein cargos with known encapsulation outcomes.</p></div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="m19.5 19.5-4.8-4.8" stroke-linecap="round"/></svg></span>
-            <div><p class="trust-title">Transparent &amp; interpretable</p><p class="trust-sub">Rules and thresholds are explicit and biologically meaningful.</p></div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.9-5.4"/><path d="M20 12a8 8 0 0 1-13.9 5.4"/><path d="M17.5 3v4h-4"/><path d="M6.5 21v-4h4"/></svg></span>
-            <div><p class="trust-title">Reproducible</p><p class="trust-sub">All calculations use open-source tools and documented parameters.</p></div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 7v10l7 4 7-4V7Z"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>
-            <div><p class="trust-title">Privacy first</p><p class="trust-sub">Structures are processed transiently — nothing is stored after analysis.</p></div>
-          </div>
-        </div>
-
-        <div class="cta-bar">
-          <span class="cta-icon">?</span>
-          <p>New to enCAGE? Start with <strong>Examples</strong> to see how predictions are made for known proteins.</p>
-          <button class="btn-cta" data-section="examples" type="button">
-            Explore examples
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="about-section hidden" id="section-results">
-        <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Understanding Results</span></p>
-        <h1 class="page-title">Understanding Results</h1>
-        <p class="page-lede">Learn what your prediction means and how enCAGE makes each call.</p>
-
-        <section class="card results-overview-card">
-          <div class="card-body">
-            <p class="results-overview-eyebrow">Overview: how enCAGE makes a prediction</p>
-            <p class="results-overview-lede">
-              enCAGE compares your protein with the properties of the ferritin nanocage and
-              follows a simple sequence of checks.
-            </p>
-            <div class="pipeline-row results-check-row">
-              <div class="pipeline-step">
-                <span class="pipeline-icon pipeline-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-                <p class="pipeline-title">1. Charge check</p>
-                <p class="pipeline-desc">Is the surface strongly positively charged?</p>
-              </div>
-              <span class="pipeline-arrow" aria-hidden="true">→</span>
-              <div class="pipeline-step">
-                <span class="pipeline-icon pipeline-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
-                <p class="pipeline-title">2. Size check</p>
-                <p class="pipeline-desc">If charge-compatible, does it fit inside ~8 nm?</p>
-              </div>
-              <span class="pipeline-arrow" aria-hidden="true">→</span>
-              <div class="pipeline-step">
-                <span class="pipeline-icon pipeline-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c3-3 3-6 0-9M8 20c3.5-4 3.5-9 0-16M12 18c3-3 3-6 0-9"/></svg></span>
-                <p class="pipeline-title">3. Flexibility check</p>
-                <p class="pipeline-desc">If it's too large, could flexibility allow loading?</p>
-              </div>
-            </div>
-            <p class="results-overview-footer">The answers determine which outcome is most likely.</p>
-          </div>
-        </section>
-
-        <section class="regime-section">
-          <p class="section-label">The three assembly regimes</p>
-          <p class="regime-section-lede">
-            Depending on your protein's charge, size and structural features, one of three
-            outcomes is predicted.
-          </p>
-          <div class="regime-cards-grid">
-            <div class="regime-card regime-card-1">
-              <div class="regime-badge regime-1"><span class="regime-roman">I</span><span class="regime-text">Efficient luminal encapsulation</span></div>
-              <div class="cage-icon">
-                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
-                  <circle cx="50" cy="50" r="34" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 5"/>
-                  <circle cx="50" cy="50" r="14" fill="var(--regime1)" opacity="0.85"/>
-                  <circle cx="43" cy="45" r="4" fill="var(--regime1-bg)"/>
-                  <circle cx="58" cy="55" r="3" fill="var(--regime1-bg)"/>
-                </svg>
-              </div>
-              <p class="regime-card-desc">Your protein is compact and charge-compatible. During cage reassembly it is expected to be enclosed inside the nanocage.</p>
-              <p class="regime-card-sub">Typical characteristics</p>
-              <ul class="regime-card-list">
-                <li>Fits within the ~8 nm cavity</li>
-                <li>Charge is compatible (not strongly +)</li>
-                <li>Usually compact or globular</li>
-              </ul>
-              <p class="regime-card-sub">What to expect</p>
-              <p class="regime-card-expect">Reliable encapsulation with minimal disruption to cage assembly.</p>
-            </div>
-
-            <div class="regime-card regime-card-2">
-              <div class="regime-badge regime-2"><span class="regime-roman">II</span><span class="regime-text">Accommodation possible — structural-organisation dependent</span></div>
-              <div class="cage-icon">
-                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
-                  <circle cx="50" cy="50" r="34" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 5"/>
-                  <path d="M35 35c8 4 8 10 0 15s-8 11 0 15" stroke="var(--regime2)" stroke-width="6" stroke-linecap="round" fill="none"/>
-                  <path d="M58 33c8 5 8 10 0 15s-8 11 0 17" stroke="var(--regime2)" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
-                </svg>
-              </div>
-              <p class="regime-card-desc">Your protein appears too large to fit based on its static structure, but flexible or multidomain proteins can sometimes reorganise during cage assembly.</p>
-              <p class="regime-card-sub">Typical characteristics</p>
-              <ul class="regime-card-list">
-                <li>Charge is compatible</li>
-                <li>Larger than the nominal cavity</li>
-                <li>May be flexible or multidomain</li>
-              </ul>
-              <p class="regime-card-sub">What to expect</p>
-              <p class="regime-card-expect">Encapsulation is possible, but should be confirmed experimentally.</p>
-            </div>
-
-            <div class="regime-card regime-card-3">
-              <div class="regime-badge regime-3"><span class="regime-roman">III</span><span class="regime-text">Charge-driven off-pathway assembly</span></div>
-              <div class="cage-icon">
-                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
-                  <circle cx="50" cy="50" r="34" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 5"/>
-                  <path d="M20 42c8 4 8 10 0 15s-8 11 0 15" stroke="var(--regime3)" stroke-width="6" stroke-linecap="round" fill="none"/>
-                  <path d="M74 38c8 5 8 10 0 15s-8 11 0 17" stroke="var(--regime3)" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
-                </svg>
-              </div>
-              <p class="regime-card-desc">A strongly positive surface charge causes the protein to bind to ferritin subunits instead of being enclosed inside the cavity.</p>
-              <p class="regime-card-sub">Typical characteristics</p>
-              <ul class="regime-card-list">
-                <li>Strongly positive surface charge</li>
-                <li>Electrostatics dominate</li>
-                <li>May fit sterically</li>
-              </ul>
-              <p class="regime-card-sub">What to expect</p>
-              <p class="regime-card-expect">Off-pathway assembly and poor encapsulation.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="ne-section">
-          <p class="section-label">When no encapsulation is predicted</p>
-          <div class="ne-grid">
-            <div class="ne-main">
-              <div class="regime-badge regime-ne"><span class="regime-roman">✕</span><span class="regime-text">Predicted: no encapsulation</span></div>
-              <p>This outcome is returned when the protein is:</p>
-              <ul>
-                <li>Larger than the ferritin cavity (~8 nm)</li>
-                <li>Not strongly positively charged</li>
-                <li>Unlikely to rearrange during assembly (rigid, single-domain)</li>
-              </ul>
-              <p>
-                Unlike Regime II proteins, rigid single-domain proteins have no obvious way to
-                fold or repack as the cage closes.
-              </p>
-            </div>
-            <div class="ne-box ne-expect-box">
-              <p class="ne-box-title">What to expect</p>
-              <p>Encapsulation is unlikely using standard ferritin reassembly. You may wish to explore:</p>
-              <ul class="ne-icon-list">
-                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 11 11M20 4 8.5 15.5" stroke-linecap="round"/></svg></span>Smaller construct or truncated protein</li>
-                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6v5.5a2.5 2.5 0 0 0 5 0V15h-5.5a2.5 2.5 0 0 0 0 5H21M9 3H3.5v5.5a2.5 2.5 0 0 1-5 0V15H3.5a2.5 2.5 0 0 1 0 5H9" stroke-linejoin="round"/></svg></span>Split the protein into domains</li>
-                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 7v10l7 4 7-4V7Z"/></svg></span>Use a different nanocage system</li>
-                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 20 1-5L16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-5 1Z" stroke-linejoin="round"/></svg></span>Modify surface charge</li>
-              </ul>
-            </div>
-            <div class="ne-box ne-why-box">
-              <p class="ne-box-title"><span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>Why isn't this called Regime IV?</p>
-              <p>Regimes I–III were each observed experimentally during calibration.</p>
-              <p>This fourth outcome follows from the logic of the framework when no feasible route to encapsulation exists for a rigid, oversized protein.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="decision-section">
-          <p class="section-label">How the call is made</p>
-          <div class="decision-grid">
-            <div class="decision-tree">
-              <div class="decision-rule">
-                <div class="decision-rule-num">1</div>
-                <div class="decision-rule-body">
-                  <p class="decision-rule-q">Is the protein strongly positively charged?</p>
-                  <div class="decision-rule-branches">
-                    <span class="decision-branch decision-branch-yes">Yes → <strong class="outcome-3">Regime III</strong></span>
-                    <span class="decision-branch">No → continue</span>
-                  </div>
-                </div>
-              </div>
-              <div class="decision-rule">
-                <div class="decision-rule-num">2</div>
-                <div class="decision-rule-body">
-                  <p class="decision-rule-q">Does Dmax fit within ~8 nm?</p>
-                  <div class="decision-rule-branches">
-                    <span class="decision-branch decision-branch-yes">Yes → <strong class="outcome-1">Regime I</strong></span>
-                    <span class="decision-branch">No → continue</span>
-                  </div>
-                </div>
-              </div>
-              <div class="decision-rule">
-                <div class="decision-rule-num">3</div>
-                <div class="decision-rule-body">
-                  <p class="decision-rule-q">Could flexibility allow accommodation?</p>
-                  <div class="decision-rule-branches">
-                    <span class="decision-branch decision-branch-yes">Yes → <strong class="outcome-2">Regime II</strong></span>
-                    <span class="decision-branch">No → <strong class="outcome-ne">No encapsulation predicted</strong></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="decision-thresholds">
-              <p class="decision-thresholds-title">Key thresholds</p>
-              <dl>
-                <div><dt>Cavity diameter</dt><dd>~8 nm</dd></div>
-                <div><dt>Cationic charge threshold</dt><dd>+5 (pH 7.4)</dd></div>
-                <div><dt>Flexibility</dt><dd>Not measurable from static structure</dd></div>
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        <section class="comparison-section">
-          <p class="section-label">Quick comparison</p>
-          <div class="comparison-table-wrap">
-            <table class="comparison-table2">
-              <thead>
-                <tr><th>Outcome</th><th>Charge</th><th>Size (Dmax)</th><th>Flexibility</th><th>Likelihood</th><th>Recommendation</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="outcome-label label-1">Regime I</span><br>Efficient luminal encapsulation</td>
-                  <td>Compatible (not strongly +)</td>
-                  <td>Fits within ~8 nm</td>
-                  <td>Any</td>
-                  <td><span class="dots"><i class="dot on dot-1"></i><i class="dot on dot-1"></i><i class="dot on dot-1"></i><i class="dot on dot-1"></i><i class="dot"></i></span>High</td>
-                  <td>Proceed with encapsulation</td>
-                </tr>
-                <tr>
-                  <td><span class="outcome-label label-2">Regime II</span><br>Accommodation possible</td>
-                  <td>Compatible (not strongly +)</td>
-                  <td>Larger than ~8 nm</td>
-                  <td>Likely flexible / multidomain</td>
-                  <td><span class="dots"><i class="dot on dot-2"></i><i class="dot on dot-2"></i><i class="dot on dot-2"></i><i class="dot"></i><i class="dot"></i></span>Moderate</td>
-                  <td>Worth testing experimentally</td>
-                </tr>
-                <tr>
-                  <td><span class="outcome-label label-3">Regime III</span><br>Charge-driven off-pathway assembly</td>
-                  <td>Strongly positive</td>
-                  <td>Any</td>
-                  <td>Any</td>
-                  <td><span class="dots"><i class="dot on dot-3"></i><i class="dot on dot-3"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>Low</td>
-                  <td>Reduce net charge or use alternative strategy</td>
-                </tr>
-                <tr>
-                  <td><span class="outcome-label label-ne">No encapsulation predicted</span></td>
-                  <td>Compatible (not strongly +)</td>
-                  <td>Larger than ~8 nm</td>
-                  <td>Rigid / single-domain</td>
-                  <td><span class="dots"><i class="dot on dot-ne"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>Very low</td>
-                  <td>Consider smaller construct, split, or different cage</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div class="callout-info">
-          <span class="callout-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <p><strong>Remember:</strong> these are predictions based on known rules and empirical thresholds. Experimental validation is always essential.</p>
-        </div>
-      </div>
-
-      <div class="about-section hidden" id="section-descriptors">
-        <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Descriptors</span></p>
-
-        <div class="page-header-grid">
-          <div>
-            <h1 class="page-title">Descriptors</h1>
-            <p class="page-lede">How enCAGE interprets your protein</p>
-            <p class="page-intro">
-              Each descriptor captures a different aspect of your protein's size, shape, or
-              surface chemistry. Together, they help enCAGE predict whether a protein can be
-              successfully encapsulated inside ferritin.
-            </p>
-          </div>
-          <div class="mini-pipeline-card">
-            <p class="mini-pipeline-title">How enCAGE uses these descriptors</p>
-            <div class="mini-pipeline-row">
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-                <p><span class="mini-pipeline-num">1</span> Net charge</p>
-                <span>Checked first (electrostatics dominate)</span>
-              </div>
-              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
-                <p><span class="mini-pipeline-num">2</span> Dmax</p>
-                <span>Steric fit within ~8 nm cavity</span>
-              </div>
-              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c3-3 3-6 0-9M8 20c3.5-4 3.5-9 0-16M12 18c3-3 3-6 0-9"/></svg></span>
-                <p><span class="mini-pipeline-num">3</span> Flexibility</p>
-                <span>Helps oversized proteins adapt</span>
-              </div>
-              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
-                <p><span class="mini-pipeline-num">4</span> Supporting descriptors</p>
-                <span>Refine the prediction</span>
-              </div>
-            </div>
-            <p class="mini-pipeline-footer">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg>
-              Net charge and Dmax drive the call; the rest add context.
-            </p>
-          </div>
-        </div>
-
-        <section class="category-section">
-          <p class="section-label">Descriptor categories</p>
-          <div class="category-cards-grid">
-            <div class="category-card">
-              <span class="category-card-icon cat-indigo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4l4 4L8 20Z"/><path d="m14 6 4 4M11 9l2 2M8 12l2 2" stroke-linecap="round"/></svg></span>
-              <span><p class="category-card-title">Size &amp; Shape</p><p class="category-card-sub">How big and how shaped</p></span>
-            </div>
-            <div class="category-card">
-              <span class="category-card-icon cat-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
-              <span><p class="category-card-title">Occupancy</p><p class="category-card-sub">How much space is used</p></span>
-            </div>
-            <div class="category-card">
-              <span class="category-card-icon cat-orange"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-              <span><p class="category-card-title">Surface properties</p><p class="category-card-sub">Charge and interactions</p></span>
-            </div>
-          </div>
-        </section>
-
-        <div class="info-bar">
-          <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <p>Values are calculated from your protein structure at pH 7.4 unless stated otherwise.</p>
-        </div>
-
-        <div class="descriptor-rows">
-
-          <div class="descriptor-row" id="desc-dmax">
-            <div class="descriptor-row-icon-col">
-              <span class="descriptor-icon-badge badge-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
-              <p class="descriptor-row-name">Dmax</p>
-              <span class="star-rating" aria-label="Primary descriptor">★★★★★</span>
-              <span class="tag tag-primary">Primary</span>
-            </div>
-            <div>
-              <p class="col-heading">What is it?</p>
-              <p>The single longest straight-line distance between any two atoms in your protein, in nanometres.</p>
-            </div>
-            <div>
-              <p class="col-heading">Why it matters</p>
-              <p>This is the strictest test of whether your protein can physically fit through the ~8 nm ferritin cavity.</p>
-            </div>
-            <div class="descriptor-rot">
-              <p class="col-heading">Rule of thumb</p>
-              <div class="threshold-bar mini-threshold">
-                <div class="threshold-zone zone-green" style="left:0;width:50%"></div>
-                <div class="threshold-zone zone-yellow" style="left:50%;width:16.7%"></div>
-                <div class="threshold-zone zone-red" style="left:66.7%;width:33.3%"></div>
-                <div class="threshold-marker" style="left:66.7%"></div>
-              </div>
-              <div class="threshold-axis"><span>0</span><span>8 nm</span><span>12+</span></div>
-              <ul class="rule-legend">
-                <li><i class="legend-dot dot-green"></i><strong>&lt; 6 nm</strong> Fits the cavity (Regime I)</li>
-                <li><i class="legend-dot dot-yellow"></i><strong>~ 6–8 nm</strong> Borderline (check flexibility)</li>
-                <li><i class="legend-dot dot-red"></i><strong>&gt; 8 nm</strong> Too large unless flexible</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="descriptor-row" id="desc-lwt">
-            <div class="descriptor-row-icon-col">
-              <span class="descriptor-icon-badge badge-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16 16 4l4 4L8 20Z"/><path d="m14 6 4 4M11 9l2 2M8 12l2 2" stroke-linecap="round"/></svg></span>
-              <p class="descriptor-row-name">Length × width × thickness</p>
-              <span class="star-rating dim" aria-label="Supporting descriptor">★★★★☆</span>
-              <span class="tag tag-supporting">Supporting</span>
-            </div>
-            <div>
-              <p class="col-heading">What is it?</p>
-              <p>Your protein's bounding box along its three principal axes (longest to shortest), in nanometres.</p>
-            </div>
-            <div>
-              <p class="col-heading">Why it matters</p>
-              <p>Gives a sense of overall shape beyond Dmax alone. Helps identify elongated (rod-like) or flattened (disc-like) proteins.</p>
-            </div>
-            <div class="descriptor-rot">
-              <p class="col-heading">Rule of thumb</p>
-              <p class="rule-freetext">No strict threshold. Use together with Dmax and shape anisotropy.</p>
-            </div>
-          </div>
-
-          <div class="descriptor-row" id="desc-volratio">
-            <div class="descriptor-row-icon-col">
-              <span class="descriptor-icon-badge badge-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/></svg></span>
-              <p class="descriptor-row-name">Volume ratio</p>
-              <span class="star-rating dim" aria-label="Supporting descriptor">★★★★☆</span>
-              <span class="tag tag-supporting">Supporting</span>
-            </div>
-            <div>
-              <p class="col-heading">What is it?</p>
-              <p>The fraction of the cavity's internal volume your protein would occupy. The cavity is treated as a 268 nm³ sphere (~8 nm diameter).</p>
-            </div>
-            <div>
-              <p class="col-heading">Why it matters</p>
-              <p>Higher occupancy leaves less free space for water and cage flexibility, which can reduce loading efficiency.</p>
-            </div>
-            <div class="descriptor-rot">
-              <p class="col-heading">Rule of thumb</p>
-              <div class="threshold-bar mini-threshold">
-                <div class="threshold-zone zone-green" style="left:0;width:30%"></div>
-                <div class="threshold-zone zone-yellow" style="left:30%;width:30%"></div>
-                <div class="threshold-zone zone-red" style="left:60%;width:40%"></div>
-                <div class="threshold-marker" style="left:30%"></div>
-              </div>
-              <div class="threshold-axis"><span>0</span><span>0.5</span><span>1.0</span></div>
-              <ul class="rule-legend">
-                <li><i class="legend-dot dot-green"></i><strong>&lt; 0.30</strong> Low occupancy (favourable)</li>
-                <li><i class="legend-dot dot-yellow"></i><strong>0.30–0.60</strong> Moderate</li>
-                <li><i class="legend-dot dot-red"></i><strong>&gt; 0.60</strong> High occupancy (less efficient)</li>
-              </ul>
-            </div>
-            <div class="example-box">
-              <p class="example-title">Example</p>
-              <p>Your protein occupies ~15% of the cavity.</p>
-              <div class="example-bar"><div class="example-bar-fill" style="width:15%"></div></div>
-              <div class="example-bar-axis"><span>0%</span><span>100%</span></div>
-            </div>
-          </div>
-
-          <div class="descriptor-row" id="desc-volume">
-            <div class="descriptor-row-icon-col">
-              <span class="descriptor-icon-badge badge-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
-              <p class="descriptor-row-name">Molecular volume</p>
-              <span class="star-rating dim" aria-label="Supporting descriptor">★★★★☆</span>
-              <span class="tag tag-supporting">Supporting</span>
-            </div>
-            <div>
-              <p class="col-heading">What is it?</p>
-              <p>The physical volume of your protein itself, in nm³, before it's expressed as a fraction of the cavity.</p>
-            </div>
-            <div>
-              <p class="col-heading">Why it matters</p>
-              <p>Used to calculate volume ratio, and to compare cargos of different sizes on a common scale.</p>
-            </div>
-            <div class="descriptor-rot">
-              <p class="col-heading">Rule of thumb</p>
-              <p class="rule-freetext">No fixed threshold. <strong>Compare relative</strong> to the 268 nm³ cavity.</p>
-            </div>
-            <div class="example-box">
-              <p class="example-title">Example</p>
-              <p class="example-big">39 nm³</p>
-              <p class="example-note">≈ 15% of cavity volume</p>
-            </div>
-          </div>
-
-          <div class="descriptor-row" id="desc-charge">
-            <div class="descriptor-row-icon-col">
-              <span class="descriptor-icon-badge badge-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-              <p class="descriptor-row-name">Net charge (pH 7.4)</p>
-              <span class="star-rating" aria-label="Primary descriptor">★★★★★</span>
-              <span class="tag tag-primary">Primary</span>
-            </div>
-            <div>
-              <p class="col-heading">What is it?</p>
-              <p>Your protein's overall surface charge at physiological pH, estimated using the Henderson–Hasselbalch approach.</p>
-            </div>
-            <div>
-              <p class="col-heading">Why it matters</p>
-              <p>Strongly positive proteins are attracted to the negatively charged cage exterior and may assemble off-pathway.</p>
-            </div>
-            <div class="descriptor-rot">
-              <p class="col-heading">Rule of thumb</p>
-              <div class="threshold-bar mini-threshold">
-                <div class="threshold-zone zone-green" style="left:0;width:65%"></div>
-                <div class="threshold-zone zone-yellow" style="left:65%;width:10%"></div>
-                <div class="threshold-zone zone-red" style="left:75%;width:25%"></div>
-                <div class="threshold-marker" style="left:75%"></div>
-              </div>
-              <div class="threshold-axis"><span>-10</span><span>0</span><span>+5</span><span>+10</span></div>
-              <ul class="rule-legend">
-                <li><i class="legend-dot dot-green"></i><strong>&lt; +3</strong> Charge-compatible (Regime I or II)</li>
-                <li><i class="legend-dot dot-yellow"></i><strong>~ +3–5</strong> Near threshold (use caution)</li>
-                <li><i class="legend-dot dot-red"></i><strong>&gt; +5</strong> Likely off-pathway (Regime III)</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="descriptor-row" id="desc-kappa">
-            <div class="descriptor-row-icon-col">
-              <span class="descriptor-icon-badge badge-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="4"/><rect x="13" y="9" width="9" height="6" rx="3"/></svg></span>
-              <p class="descriptor-row-name">Shape anisotropy (κ²)</p>
-              <span class="star-rating dim" aria-label="Supporting descriptor">★★★☆☆</span>
-              <span class="tag tag-supporting">Supporting</span>
-            </div>
-            <div>
-              <p class="col-heading">What is it?</p>
-              <p>A number from 0 to 1 describing how far your protein departs from a perfect sphere.</p>
-            </div>
-            <div>
-              <p class="col-heading">Why it matters</p>
-              <p>Indicates whether a large Dmax reflects a genuinely big protein (high κ²) or just an elongated shape.</p>
-            </div>
-            <div class="descriptor-rot">
-              <p class="col-heading">Rule of thumb</p>
-              <div class="threshold-bar mini-threshold">
-                <div class="threshold-zone zone-green" style="left:0;width:30%"></div>
-                <div class="threshold-zone zone-yellow" style="left:30%;width:40%"></div>
-                <div class="threshold-zone zone-red" style="left:70%;width:30%"></div>
-                <div class="threshold-marker" style="left:70%"></div>
-              </div>
-              <div class="threshold-axis"><span>0</span><span>0.5</span><span>1</span></div>
-              <ul class="rule-legend">
-                <li><i class="legend-dot dot-green"></i><strong>&lt; 0.3</strong> More spherical</li>
-                <li><i class="legend-dot dot-yellow"></i><strong>0.3–0.7</strong> Moderately anisotropic</li>
-                <li><i class="legend-dot dot-red"></i><strong>&gt; 0.7</strong> Highly elongated (rod-like)</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="callout-info">
-          <span class="callout-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <p><strong>Remember:</strong> These descriptors are calculated from your protein structure and used together to make a prediction. They are not direct measurements and should be interpreted as guides, not absolute rules.</p>
-        </div>
-      </div>
-
-      <div class="about-section hidden" id="section-methods">
-        <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Methods</span></p>
-
-        <div class="page-header-grid">
-          <div>
-            <h1 class="page-title">Methods</h1>
-            <p class="page-lede">How are the calculations performed?</p>
-            <p class="page-intro">
-              enCAGE turns a single protein structure into six descriptors. These values follow
-              a fixed hierarchy to assign one of the assembly regimes.
-            </p>
-            <button class="link-chevron" type="button" data-section="results">
-              See the regime decision logic
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="mini-pipeline-card">
-            <p class="mini-pipeline-title">At a glance: how predictions are made</p>
-            <div class="mini-pipeline-row">
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-                <p><span class="mini-pipeline-num">1</span> Net charge</p>
-                <span>Checked first (electrostatics dominate)</span>
-              </div>
-              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
-                <p><span class="mini-pipeline-num">2</span> Dmax</p>
-                <span>Steric fit within ~8 nm cavity</span>
-              </div>
-              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c3-3 3-6 0-9M8 20c3.5-4 3.5-9 0-16M12 18c3-3 3-6 0-9"/></svg></span>
-                <p><span class="mini-pipeline-num">3</span> Flexibility</p>
-                <span>Helps oversized proteins adapt</span>
-              </div>
-              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
-              <div class="mini-pipeline-step">
-                <span class="mini-pipeline-icon mp-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg></span>
-                <p><span class="mini-pipeline-num">4</span> Outcome</p>
-                <span>One of three regimes or no encapsulation</span>
-              </div>
-            </div>
-            <p class="mini-pipeline-footer">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg>
-              Thresholds are adjustable in the tool. See limits below.
-            </p>
-          </div>
-        </div>
-
-        <section class="category-section">
-          <p class="section-label">The six descriptors</p>
-          <p class="regime-section-lede">Each descriptor captures a different aspect of your protein. Select a card to jump to its details.</p>
-          <div class="descriptor-summary-grid">
-            <a class="descriptor-summary-card" href="#method-dmax">
-              <span class="descriptor-icon-badge badge-indigo small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
-              <span class="descriptor-summary-num">1</span>
-              <p class="descriptor-summary-title">Dmax</p>
-              <p class="descriptor-summary-desc">Longest straight-line distance across the protein (nm).</p>
-              <span class="tag tag-supporting">Size &amp; Shape</span>
-            </a>
-            <a class="descriptor-summary-card" href="#method-lwt">
-              <span class="descriptor-icon-badge badge-indigo small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16 16 4l4 4L8 20Z"/><path d="m14 6 4 4M11 9l2 2M8 12l2 2" stroke-linecap="round"/></svg></span>
-              <span class="descriptor-summary-num">2</span>
-              <p class="descriptor-summary-title">Length × width × thickness</p>
-              <p class="descriptor-summary-desc">Overall dimensions along the protein's principal axes (nm).</p>
-              <span class="tag tag-supporting">Size &amp; Shape</span>
-            </a>
-            <a class="descriptor-summary-card" href="#method-volratio">
-              <span class="descriptor-icon-badge badge-green small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/></svg></span>
-              <span class="descriptor-summary-num">3</span>
-              <p class="descriptor-summary-title">Volume ratio</p>
-              <p class="descriptor-summary-desc">Fraction of the 268 nm³ ferritin cavity occupied by the protein.</p>
-              <span class="tag tag-supporting">Occupancy</span>
-            </a>
-            <a class="descriptor-summary-card" href="#method-volume">
-              <span class="descriptor-icon-badge badge-green small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
-              <span class="descriptor-summary-num">4</span>
-              <p class="descriptor-summary-title">Molecular volume</p>
-              <p class="descriptor-summary-desc">Estimated physical volume of the protein (nm³).</p>
-              <span class="tag tag-supporting">Occupancy</span>
-            </a>
-            <a class="descriptor-summary-card" href="#method-charge">
-              <span class="descriptor-icon-badge badge-orange small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-              <span class="descriptor-summary-num">5</span>
-              <p class="descriptor-summary-title">Net charge (pH 7.4)</p>
-              <p class="descriptor-summary-desc">Overall surface charge at physiological pH (Henderson–Hasselbalch).</p>
-              <span class="tag tag-primary">Surface properties</span>
-            </a>
-            <a class="descriptor-summary-card" href="#method-kappa">
-              <span class="descriptor-icon-badge badge-indigo small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="4"/><rect x="13" y="9" width="9" height="6" rx="3"/></svg></span>
-              <span class="descriptor-summary-num">6</span>
-              <p class="descriptor-summary-title">Shape anisotropy (κ²)</p>
-              <p class="descriptor-summary-desc">How elongated the protein is (0 = sphere, 1 = rod).</p>
-              <span class="tag tag-supporting">Size &amp; Shape</span>
-            </a>
-          </div>
-        </section>
-
-        <section class="category-section">
-          <p class="section-label">How each descriptor is calculated</p>
-          <div class="descriptor-rows">
-
-            <div class="descriptor-row method-row" id="method-dmax">
-              <div class="descriptor-row-icon-col">
-                <span class="descriptor-icon-badge badge-indigo"><span class="descriptor-summary-num standalone">1</span></span>
-                <p class="descriptor-row-name">Dmax</p>
-              </div>
-              <div>
-                <p>The largest pairwise distance between any two heavy atoms in the structure, computed directly.</p>
-                <details class="learn-more"><summary>Learn more</summary><p>Very large structures (&gt;6,000 heavy atoms) are randomly subsampled for speed, with a fixed seed so results stay reproducible.</p></details>
-              </div>
-              <div>
-                <p class="col-heading">Why it matters</p>
-                <p>This is the strictest test of whether your protein can physically fit inside the ~8 nm ferritin cavity.</p>
-              </div>
-            </div>
-
-            <div class="descriptor-row method-row" id="method-lwt">
-              <div class="descriptor-row-icon-col">
-                <span class="descriptor-icon-badge badge-indigo"><span class="descriptor-summary-num standalone">2</span></span>
-                <p class="descriptor-row-name">Length × width × thickness</p>
-              </div>
-              <div>
-                <p>The protein is rotated onto its principal axes (via PCA on the coordinate covariance matrix). The extents along these axes define length (L), width (W) and thickness (T).</p>
-              </div>
-              <div>
-                <p class="col-heading">Why it matters</p>
-                <p>Gives a sense of overall shape beyond Dmax, and helps identify elongated (rod-like) or flattened (disc-like) proteins.</p>
-              </div>
-            </div>
-
-            <div class="descriptor-row method-row" id="method-volratio">
-              <div class="descriptor-row-icon-col">
-                <span class="descriptor-icon-badge badge-green"><span class="descriptor-summary-num standalone">3</span></span>
-                <p class="descriptor-row-name">Volume ratio</p>
-              </div>
-              <div>
-                <p>Protein volume divided by the internal volume of the ferritin cavity (268 nm³, a sphere ~8 nm in diameter).</p>
-              </div>
-              <div>
-                <p class="col-heading">Why it matters</p>
-                <p>Higher occupancy leaves less free space for water and cage flexibility, which can reduce loading efficiency.</p>
-              </div>
-              <div class="example-box">
-                <p class="example-title">Example</p>
-                <p>Your protein occupies ~15%</p>
-                <div class="example-bar"><div class="example-bar-fill" style="width:15%"></div></div>
-                <div class="example-bar-axis"><span>0%</span><span>100%</span></div>
-              </div>
-            </div>
-
-            <div class="descriptor-row method-row" id="method-volume">
-              <div class="descriptor-row-icon-col">
-                <span class="descriptor-icon-badge badge-green"><span class="descriptor-summary-num standalone">4</span></span>
-                <p class="descriptor-row-name">Molecular volume</p>
-              </div>
-              <div>
-                <p>Estimated physical volume of the protein, in nm³, before any scaling.</p>
-                <details class="learn-more"><summary>Learn more</summary><p>By default this is a fast grid-based van der Waals union approximation (0.9 Å spacing), which underestimates the true solvent-excluded volume since no probe is rolled over the surface. A ChimeraX solvent-excluded volume can be supplied under Advanced options instead.</p></details>
-              </div>
-              <div>
-                <p class="col-heading">Why it matters</p>
-                <p>Used to compute volume ratio, and to compare cargos of different sizes.</p>
-              </div>
-              <div class="example-box">
-                <p class="example-title">Example</p>
-                <p class="example-big">39 nm³</p>
-                <p class="example-note">≈ 15% of cavity volume</p>
-              </div>
-            </div>
-
-            <div class="descriptor-row method-row" id="method-charge">
-              <div class="descriptor-row-icon-col">
-                <span class="descriptor-icon-badge badge-orange"><span class="descriptor-summary-num standalone">5</span></span>
-                <p class="descriptor-row-name">Net charge (pH 7.4)</p>
-              </div>
-              <div>
-                <p>Calculated using the Henderson–Hasselbalch equation, summing the fractional charge on ionisable residues at pH 7.4.</p>
-                <details class="learn-more"><summary>Learn more</summary><p>Ionisable groups: N-/C-termini, Lys, Arg, His, Asp, Glu, Cys, Tyr, using a standard EMBOSS pKa set. Ignores local electrostatic environment and structural burial — supply a Prot pi value under Advanced options for a more rigorous estimate.</p></details>
-              </div>
-              <div>
-                <p class="col-heading">Why it matters</p>
-                <p>Strongly positive proteins tend to bind ferritin subunits and assemble via an off-pathway route (Regime III).</p>
-              </div>
-              <div class="descriptor-rot">
-                <div class="threshold-bar mini-threshold">
-                  <div class="threshold-zone zone-green" style="left:0;width:65%"></div>
-                  <div class="threshold-zone zone-yellow" style="left:65%;width:10%"></div>
-                  <div class="threshold-zone zone-red" style="left:75%;width:25%"></div>
-                  <div class="threshold-marker" style="left:75%"></div>
-                </div>
-                <div class="threshold-axis"><span>-10</span><span>0</span><span>+10</span></div>
-                <p class="example-note center">Cationic threshold: +5.0</p>
-              </div>
-            </div>
-
-            <div class="descriptor-row method-row" id="method-kappa">
-              <div class="descriptor-row-icon-col">
-                <span class="descriptor-icon-badge badge-indigo"><span class="descriptor-summary-num standalone">6</span></span>
-                <p class="descriptor-row-name">Shape anisotropy (κ²)</p>
-              </div>
-              <div>
-                <p>Calculated from the same principal axes using the standard relative-shape-anisotropy formula (independent of overall size).</p>
-              </div>
-              <div>
-                <p class="col-heading">Why it matters</p>
-                <p>Helps judge whether a large Dmax reflects genuine bulk (high κ²) or an elongated shape that might still adapt.</p>
-              </div>
-              <div class="descriptor-rot">
-                <div class="threshold-bar mini-threshold">
-                  <div class="threshold-marker" style="left:16%"></div>
-                </div>
-                <div class="threshold-axis"><span>0 = sphere</span><span>1 = rod</span></div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <div class="closing-two-col">
-          <section class="card">
-            <div class="card-header"><h2>The regime decision, and its limits</h2></div>
-            <div class="card-body prose">
-              <p>
-                The descriptors feed into a fixed hierarchy: net charge is evaluated first, because
-                a strongly cationic surface can override everything else and divert the cargo into
-                off-pathway assembly (Regime III). Charge-compatible cargos are then sorted by Dmax
-                against the ~8 nm cavity diameter into Regime I (fits) or, if oversized, resolved on
-                structural organisation: multidomain or conformationally flexible cargos are
-                assigned Regime II, while single-domain rigid cargos are reported as predicted
-                non-encapsulating.
-              </p>
-              <p>
-                These thresholds — the default pH of 7.4 and the +5.0 cationic cutoff — are
-                calibrated on a small in-house cargo panel (equine apoferritin, pH cycling) and are
-                exposed as adjustable parameters in the tool rather than hard-coded.
-              </p>
-              <button class="link-chevron" type="button" data-section="examples">
-                View examples and sensitivity
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </section>
-
-          <section class="card important-card">
-            <div class="card-header"><h2>Important things to know</h2></div>
-            <div class="card-body">
-              <ul class="important-list">
-                <li>
-                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 7v10l7 4 7-4V7Z"/></svg></span>
-                  <div><p class="important-title">Heuristic, not a classifier</p><p>enCAGE is a design aid. Treat Regime II as "worth testing" and no-encapsulation calls as untested predictions, not hard exclusions.</p></div>
-                </li>
-                <li>
-                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg></span>
-                  <div><p class="important-title">Structure-dependent</p><p>Results are based on a single static structure. Flexibility cannot be measured directly — provide biological context when possible.</p></div>
-                </li>
-                <li>
-                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
-                  <div><p class="important-title">System-specific</p><p>Thresholds are calibrated on one ferritin system. Re-tuning may be needed for other cages or assembly mechanisms.</p></div>
-                </li>
-              </ul>
-            </div>
-          </section>
-        </div>
-
-        <div class="callout-info">
-          <span class="callout-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <p>For full methodological details, assumptions and formulas, see the accompanying manuscript.</p>
-        </div>
-      </div>
-
-      <div class="about-section hidden" id="section-examples">
-        <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Examples</span></p>
-
-        <div class="page-header-grid">
-          <div>
-            <h1 class="page-title">Examples</h1>
-            <p class="page-lede">See how enCAGE performs on known proteins.</p>
-            <p class="page-intro">
-              Run curated examples from our in-house panel or explore results from published
-              cargo–ferritin systems.
-            </p>
-          </div>
-          <div class="mini-pipeline-card">
-            <p class="mini-pipeline-title">At a glance</p>
-            <div class="glance-stats-row">
-              <div class="glance-stat">
-                <span class="glance-stat-icon gs-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
-                <p class="glance-stat-num">3</p>
-                <span>in-house examples</span>
-              </div>
-              <div class="glance-stat">
-                <span class="glance-stat-icon gs-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0Z"/></svg></span>
-                <p class="glance-stat-num">5</p>
-                <span>literature examples</span>
-              </div>
-              <div class="glance-stat">
-                <span class="glance-stat-icon gs-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3.2"/><circle cx="17" cy="9" r="3.2"/><circle cx="12.5" cy="17" r="3.2"/></svg></span>
-                <p class="glance-stat-num">3</p>
-                <span>ferritin systems</span>
-              </div>
-              <div class="glance-stat">
-                <span class="glance-stat-icon gs-orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h4l2-6 4 12 2-9 2 3h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <p class="glance-stat-num">6</p>
-                <span>descriptors</span>
-              </div>
-              <div class="glance-stat">
-                <span class="glance-stat-icon gs-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></span>
-                <p class="glance-stat-num">1</p>
-                <span>prediction framework</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <section class="category-section">
           <div class="examples-section-head">
-            <p class="section-label">1. Try an example</p>
-            <a class="link-chevron" href="{{ url_for('index') }}" target="_blank" rel="noopener">
-              Open in the tool
+            <p class="section-label">Try the calibration cargos</p>
+            <a class="link-chevron" href="{{ url_for('index') }}">
+              Open the tool
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
-          <p class="regime-section-lede">Explore the three proteins used to calibrate enCAGE.</p>
+          <p class="regime-section-lede">
+            Three proteins were characterised experimentally, and each one defines a regime.
+            Dimensions and net charges below are the published values (Table 1 of the paper).
+          </p>
 
           <div class="example-cards-grid">
             <div class="example-run-card card-1">
@@ -1097,13 +259,13 @@
               </div>
               <p class="example-run-name outcome-1">α-Chymotrypsin</p>
               <span class="label-1 chip">Regime I</span>
-              <p class="example-run-pdb">PDB 4CHA</p>
+              <p class="example-run-pdb">PDB 4CHA · 25.6 kDa</p>
               <ul class="example-run-list">
-                <li>Compact enzyme</li>
-                <li>Near-neutral charge</li>
-                <li>Small enough to fit</li>
+                <li>Compact globular enzyme</li>
+                <li>Dmax 5.3 nm — fits the cavity</li>
+                <li>Occupies 10% of the lumen</li>
               </ul>
-              <p class="example-run-charge outcome-1">Net charge (pH 7.4): +4.9</p>
+              <p class="example-run-charge outcome-1">Net charge (pH 7.4): +0.8</p>
               <a class="btn-run-example run-1" href="{{ url_for('index') }}?example=4CHA">
                 Run this example
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1120,13 +282,13 @@
               </div>
               <p class="example-run-name outcome-2">Human serum albumin</p>
               <span class="label-2 chip">Regime II</span>
-              <p class="example-run-pdb">PDB 1AO6</p>
+              <p class="example-run-pdb">PDB 1AO6 · 66.4 kDa</p>
               <ul class="example-run-list">
-                <li>Large, multidomain</li>
-                <li>Oversized for cavity</li>
-                <li>Likely flexible</li>
+                <li>Flexible, three-domain architecture</li>
+                <li>Dmax 9.3 nm — exceeds the cavity</li>
+                <li>Loaded anyway, by adaptive packing</li>
               </ul>
-              <p class="example-run-charge outcome-2">Net charge (pH 7.4): −15.1</p>
+              <p class="example-run-charge outcome-2">Net charge (pH 7.4): −18.9</p>
               <a class="btn-run-example run-2" href="{{ url_for('index') }}?example=1AO6">
                 Run this example
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1143,35 +305,594 @@
               </div>
               <p class="example-run-name outcome-3">Lysozyme</p>
               <span class="label-3 chip">Regime III</span>
-              <p class="example-run-pdb">PDB 1LYZ</p>
+              <p class="example-run-pdb">PDB 1LYZ · 14.3 kDa</p>
               <ul class="example-run-list">
-                <li>Small, single domain</li>
-                <li>Strongly cationic</li>
-                <li>Drives off-pathway assembly</li>
+                <li>Small and compact — fits easily</li>
+                <li>Dmax 4.6 nm, 6% occupancy</li>
+                <li>Diverted by charge, despite fitting</li>
               </ul>
-              <p class="example-run-charge outcome-3">Net charge (pH 7.4): +8.7</p>
+              <p class="example-run-charge outcome-3">Net charge (pH 7.4): +6.2</p>
               <a class="btn-run-example run-3" href="{{ url_for('index') }}?example=1LYZ">
                 Run this example
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
           </div>
+          <p class="footnote">
+            The published net charges were calculated with Prot pi from the mature sequences.
+            enCAGE's own built-in estimate uses a Henderson–Hasselbalch calculation and typically
+            differs by about 1–1.5 charge units; enter the Prot pi value under
+            <strong>Advanced</strong> in the tool to reproduce the published numbers exactly.
+          </p>
         </section>
 
+        <div class="callout-warning">
+          <span class="callout-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 20h20Z" stroke-linejoin="round"/><path d="M12 9v4.5" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <div>
+            <p class="callout-title">Important</p>
+            <p class="callout-text">
+              enCAGE is a heuristic design aid, not a validated classifier. Its thresholds are
+              calibrated on a small in-house cargo panel in equine apoferritin under pH cycling.
+              Treat a Regime II call as "worth testing" rather than a certainty, and confirm any
+              prediction experimentally.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= UNDERSTANDING RESULTS ================= -->
+      <div class="about-section hidden" id="section-results">
+        <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Understanding results</span></p>
+        <h1 class="page-title">Understanding results</h1>
+        <p class="page-lede">What your prediction means, and how the call was made.</p>
+
+        <section class="card results-overview-card">
+          <div class="card-body">
+            <p class="results-overview-eyebrow">Three checks, in this order</p>
+            <p class="results-overview-lede">
+              Each check can settle the outcome on its own. Only cargo that passes the charge check
+              is tested for size, and only oversized cargo is tested on structural organisation.
+            </p>
+            <div class="pipeline-row results-check-row">
+              <div class="pipeline-step">
+                <span class="pipeline-icon pipeline-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
+                <p class="pipeline-title">1. Charge</p>
+                <p class="pipeline-desc">Is the surface strongly cationic — net charge above +5 at pH 7.4?</p>
+              </div>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <div class="pipeline-step">
+                <span class="pipeline-icon pipeline-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
+                <p class="pipeline-title">2. Size</p>
+                <p class="pipeline-desc">If charge-compatible, is the maximum dimension within ~8 nm?</p>
+              </div>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <div class="pipeline-step">
+                <span class="pipeline-icon pipeline-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c3-3 3-6 0-9M8 20c3.5-4 3.5-9 0-16M12 18c3-3 3-6 0-9"/></svg></span>
+                <p class="pipeline-title">3. Structural organisation</p>
+                <p class="pipeline-desc">If oversized, could a multidomain or flexible architecture repack to fit?</p>
+              </div>
+            </div>
+            <p class="results-overview-footer">Electrostatics is checked first because it can override everything else.</p>
+          </div>
+        </section>
+
+        <section class="regime-section">
+          <p class="section-label">The three assembly regimes</p>
+          <p class="regime-section-lede">
+            Each regime was observed experimentally with one of the calibration cargos, and each has
+            different consequences for whether the cargo stays functional.
+          </p>
+          <div class="regime-cards-grid">
+            <div class="regime-card regime-card-1">
+              <div class="regime-badge regime-1"><span class="regime-roman">I</span><span class="regime-text">Efficient luminal encapsulation</span></div>
+              <div class="cage-icon">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                  <circle cx="50" cy="50" r="34" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 5"/>
+                  <circle cx="50" cy="50" r="14" fill="var(--regime1)" opacity="0.85"/>
+                  <circle cx="43" cy="45" r="4" fill="var(--regime1-bg)"/>
+                  <circle cx="58" cy="55" r="3" fill="var(--regime1-bg)"/>
+                </svg>
+              </div>
+              <p class="regime-card-desc">
+                Your cargo is compact and charge-compatible, so it is enclosed inside the lumen as
+                the cage reassembles — the productive outcome the framework is designed to find.
+              </p>
+              <p class="regime-card-sub">Typical characteristics</p>
+              <ul class="regime-card-list">
+                <li>Fits within the ~8 nm cavity</li>
+                <li>Near-neutral, not strongly cationic</li>
+                <li>Compact globular architecture</li>
+              </ul>
+              <p class="regime-card-sub">What to expect</p>
+              <p class="regime-card-expect">
+                Discrete, intact nanocages with the cargo inside. In the calibration study this was
+                the only outcome that preserved cargo function, and confinement also improved
+                storage stability.
+              </p>
+            </div>
+
+            <div class="regime-card regime-card-2">
+              <div class="regime-badge regime-2"><span class="regime-roman">II</span><span class="regime-text">Structural-organisation-dependent accommodation</span></div>
+              <div class="cage-icon">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                  <circle cx="50" cy="50" r="34" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 5"/>
+                  <path d="M35 35c8 4 8 10 0 15s-8 11 0 15" stroke="var(--regime2)" stroke-width="6" stroke-linecap="round" fill="none"/>
+                  <path d="M58 33c8 5 8 10 0 15s-8 11 0 17" stroke="var(--regime2)" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+                </svg>
+              </div>
+              <p class="regime-card-desc">
+                Your cargo is too large for the cavity on its static structure, but multidomain or
+                conformationally flexible proteins can rearrange as the cage closes. Human serum
+                albumin exceeds the cavity along its longest axis and is still accommodated.
+              </p>
+              <p class="regime-card-sub">Typical characteristics</p>
+              <ul class="regime-card-list">
+                <li>Charge-compatible</li>
+                <li>Larger than the nominal cavity</li>
+                <li>Multidomain or flexible, with interdomain give</li>
+              </ul>
+              <p class="regime-card-sub">What to expect</p>
+              <p class="regime-card-expect">
+                Intact cages, but lower and more variable loading. Worth testing — not a certainty.
+              </p>
+            </div>
+
+            <div class="regime-card regime-card-3">
+              <div class="regime-badge regime-3"><span class="regime-roman">III</span><span class="regime-text">Charge-driven off-pathway assembly</span></div>
+              <div class="cage-icon">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                  <circle cx="50" cy="50" r="34" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 5"/>
+                  <path d="M20 42c8 4 8 10 0 15s-8 11 0 15" stroke="var(--regime3)" stroke-width="6" stroke-linecap="round" fill="none"/>
+                  <path d="M74 38c8 5 8 10 0 15s-8 11 0 17" stroke="var(--regime3)" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+                </svg>
+              </div>
+              <p class="regime-card-desc">
+                A strongly cationic surface binds the negatively charged apoferritin subunits during
+                reassembly, so instead of a loaded cage the system forms heteroprotein complex
+                coacervates — dense, irregular clusters of the two proteins.
+              </p>
+              <p class="regime-card-sub">Typical characteristics</p>
+              <ul class="regime-card-list">
+                <li>Net charge above the cationic threshold</li>
+                <li>Electrostatics dominates the assembly pathway</li>
+                <li>Often fits the cavity perfectly well</li>
+              </ul>
+              <p class="regime-card-sub">What to expect</p>
+              <p class="regime-card-expect">
+                No discrete cages, poorer colloidal stability, and cargo that is sequestered rather
+                than usable — coacervate-associated lysozyme lost essentially all of its activity.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ne-section">
+          <p class="section-label">When no encapsulation is predicted</p>
+          <div class="ne-grid">
+            <div class="ne-main">
+              <div class="regime-badge regime-ne"><span class="regime-roman">✕</span><span class="regime-text">Predicted: no encapsulation</span></div>
+              <p>This is returned when the cargo is all three of:</p>
+              <ul>
+                <li>Larger than the ferritin cavity (~8 nm)</li>
+                <li>Not strongly cationic, so Regime III does not apply</li>
+                <li>Compact globular — single-domain and rigid</li>
+              </ul>
+              <p>
+                Unlike a Regime II cargo, a rigid single-domain protein has no way to repack as the
+                cage closes, so there is no route into the lumen.
+              </p>
+            </div>
+            <div class="ne-box ne-expect-box">
+              <p class="ne-box-title">What to expect</p>
+              <p>Loading by standard pH-cycled reassembly is unlikely. Options worth considering:</p>
+              <ul class="ne-icon-list">
+                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 11 11M20 4 8.5 15.5" stroke-linecap="round"/></svg></span>A smaller or truncated construct</li>
+                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6v5.5a2.5 2.5 0 0 0 5 0V15h-5.5a2.5 2.5 0 0 0 0 5H21M9 3H3.5v5.5a2.5 2.5 0 0 1-5 0V15H3.5a2.5 2.5 0 0 1 0 5H9" stroke-linejoin="round"/></svg></span>Splitting the protein into domains</li>
+                <li><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 7v10l7 4 7-4V7Z"/></svg></span>A different or engineered cage</li>
+              </ul>
+            </div>
+            <div class="ne-box ne-why-box">
+              <p class="ne-box-title"><span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>Why isn't this "Regime IV"?</p>
+              <p>Regimes I–III were each characterised experimentally. This outcome was not.</p>
+              <p>
+                It follows from the logic of the framework rather than from data — the calibration
+                panel contained no oversized, rigid, single-domain cargo — so it is reported without
+                a numeral, as a prediction that remains to be tested.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="decision-section">
+          <p class="section-label">How the call is made</p>
+          <div class="decision-grid">
+            <div class="decision-tree">
+              <div class="decision-rule">
+                <div class="decision-rule-num">1</div>
+                <div class="decision-rule-body">
+                  <p class="decision-rule-q">Is the net charge above the cationic threshold?</p>
+                  <div class="decision-rule-branches">
+                    <span class="decision-branch decision-branch-yes">Yes → <strong class="outcome-3">Regime III</strong></span>
+                    <span class="decision-branch">No → continue</span>
+                  </div>
+                </div>
+              </div>
+              <div class="decision-rule">
+                <div class="decision-rule-num">2</div>
+                <div class="decision-rule-body">
+                  <p class="decision-rule-q">Is Dmax within the ~8 nm cavity?</p>
+                  <div class="decision-rule-branches">
+                    <span class="decision-branch decision-branch-yes">Yes → <strong class="outcome-1">Regime I</strong></span>
+                    <span class="decision-branch">No → continue</span>
+                  </div>
+                </div>
+              </div>
+              <div class="decision-rule">
+                <div class="decision-rule-num">3</div>
+                <div class="decision-rule-body">
+                  <p class="decision-rule-q">Is the cargo multidomain or conformationally flexible?</p>
+                  <div class="decision-rule-branches">
+                    <span class="decision-branch decision-branch-yes">Yes → <strong class="outcome-2">Regime II</strong></span>
+                    <span class="decision-branch">No → <strong class="outcome-ne">No encapsulation predicted</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="decision-thresholds">
+              <p class="decision-thresholds-title">The thresholds</p>
+              <dl>
+                <div><dt>Cavity diameter</dt><dd>~8 nm</dd></div>
+                <div><dt>Cavity volume</dt><dd>268 nm³</dd></div>
+                <div><dt>Cationic threshold</dt><dd>+5 at pH 7.4</dd></div>
+                <div><dt>Structural organisation</dt><dd>Not measurable from one static structure — you supply it</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="comparison-section">
+          <p class="section-label">Quick comparison</p>
+          <div class="comparison-table-wrap">
+            <table class="comparison-table2">
+              <thead>
+                <tr><th>Outcome</th><th>Charge</th><th>Size (Dmax)</th><th>Structural organisation</th><th>Likelihood</th><th>What to do</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="outcome-label label-1">Regime I</span><br>Efficient luminal encapsulation</td>
+                  <td>Below the cationic threshold</td>
+                  <td>Within ~8 nm</td>
+                  <td>Not consulted</td>
+                  <td><span class="dots"><i class="dot on dot-1"></i><i class="dot on dot-1"></i><i class="dot on dot-1"></i><i class="dot on dot-1"></i><i class="dot"></i></span>High</td>
+                  <td>Proceed with pH-cycled loading</td>
+                </tr>
+                <tr>
+                  <td><span class="outcome-label label-2">Regime II</span><br>Accommodation by adaptive packing</td>
+                  <td>Below the cationic threshold</td>
+                  <td>Larger than ~8 nm</td>
+                  <td>Multidomain / flexible</td>
+                  <td><span class="dots"><i class="dot on dot-2"></i><i class="dot on dot-2"></i><i class="dot on dot-2"></i><i class="dot"></i><i class="dot"></i></span>Moderate</td>
+                  <td>Worth testing; expect variable loading</td>
+                </tr>
+                <tr>
+                  <td><span class="outcome-label label-3">Regime III</span><br>Charge-driven off-pathway assembly</td>
+                  <td>Above the cationic threshold</td>
+                  <td>Any</td>
+                  <td>Not consulted</td>
+                  <td><span class="dots"><i class="dot on dot-3"></i><i class="dot on dot-3"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>Low</td>
+                  <td>Reduce net charge, or use another cage</td>
+                </tr>
+                <tr>
+                  <td><span class="outcome-label label-ne">No encapsulation predicted</span></td>
+                  <td>Below the cationic threshold</td>
+                  <td>Larger than ~8 nm</td>
+                  <td>Compact globular, rigid</td>
+                  <td><span class="dots"><i class="dot on dot-ne"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>Very low</td>
+                  <td>Try a smaller construct, a split, or another cage</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="callout-info">
+          <span class="callout-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+          <p><strong>Remember:</strong> loading a cargo is not the same as keeping it useful. Only Regime I preserved cargo function in the calibration study, so look at colloidal behaviour, substrate accessibility and activity alongside encapsulation efficiency.</p>
+        </div>
+      </div>
+
+      <!-- ================= DESCRIPTORS & METHODS ================= -->
+      <div class="about-section hidden" id="section-methods">
+        <p class="doc-breadcrumb">Documentation <span class="sep">›</span> <span class="current">Descriptors &amp; methods</span></p>
+
+        <div class="page-header-grid">
+          <div>
+            <h1 class="page-title">Descriptors &amp; methods</h1>
+            <p class="page-lede">What each number is, why it matters, and how it is calculated.</p>
+            <p class="page-intro">
+              enCAGE turns one structure into six values. Two of them — net charge and Dmax — are
+              the decision thresholds; the rest are context that helps you interpret the call.
+              Structural organisation is the framework's third descriptor, and you supply it.
+            </p>
+            <button class="link-chevron" type="button" data-section="results">
+              See the decision scheme
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="mini-pipeline-card">
+            <p class="mini-pipeline-title">Which values decide the call</p>
+            <div class="mini-pipeline-row">
+              <div class="mini-pipeline-step">
+                <span class="mini-pipeline-icon mp-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
+                <p><span class="mini-pipeline-num">1</span> Net charge</p>
+                <span>Decides Regime III</span>
+              </div>
+              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
+              <div class="mini-pipeline-step">
+                <span class="mini-pipeline-icon mp-indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
+                <p><span class="mini-pipeline-num">2</span> Dmax</p>
+                <span>Decides Regime I</span>
+              </div>
+              <span class="mini-pipeline-arrow" aria-hidden="true">→</span>
+              <div class="mini-pipeline-step">
+                <span class="mini-pipeline-icon mp-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c3-3 3-6 0-9M8 20c3.5-4 3.5-9 0-16M12 18c3-3 3-6 0-9"/></svg></span>
+                <p><span class="mini-pipeline-num">3</span> Structural organisation</p>
+                <span>Regime II, or no encapsulation</span>
+              </div>
+            </div>
+            <p class="mini-pipeline-footer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+              Volume, dimensions and shape anisotropy are reported as context, not thresholds.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-bar">
+          <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+          <p>Everything is computed from the structure's heavy atoms — hydrogens, waters, ions and bound ligands are excluded — at pH 7.4 unless you change it.</p>
+        </div>
+
+        <div class="descriptor-rows">
+
+          <div class="descriptor-row" id="desc-charge">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
+              <p class="descriptor-row-name">Net charge (pH 7.4)</p>
+              <span class="tag tag-primary">Decision threshold</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and how it is calculated</p>
+              <p>
+                The protein's overall charge at physiological pH, summed over its ionisable residues
+                with the Henderson–Hasselbalch equation.
+              </p>
+              <details class="learn-more"><summary>Details</summary><p>Ionisable groups: the N- and C-termini, Lys, Arg, His, Asp, Glu, Cys and Tyr, using a standard EMBOSS pKa set. The calculation ignores the local electrostatic environment and residue burial. The published values were computed with Prot pi and differ by roughly 1–1.5 units; supply a Prot pi value under Advanced options for the definitive number.</p></details>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>
+                The ferritin lumen is negatively charged. A strongly cationic cargo binds the
+                subunits during reassembly and coacervates with them instead of being enclosed, so
+                this descriptor is checked before anything else.
+              </p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">Threshold</p>
+              <div class="threshold-bar mini-threshold">
+                <div class="threshold-zone zone-green" style="left:0;width:65%"></div>
+                <div class="threshold-zone zone-yellow" style="left:65%;width:10%"></div>
+                <div class="threshold-zone zone-red" style="left:75%;width:25%"></div>
+                <div class="threshold-marker" style="left:75%"></div>
+              </div>
+              <div class="threshold-axis"><span>−10</span><span>0</span><span>+5</span><span>+10</span></div>
+              <ul class="rule-legend">
+                <li><i class="legend-dot dot-green"></i><strong>below +3</strong> Charge-compatible</li>
+                <li><i class="legend-dot dot-yellow"></i><strong>+3 to +5</strong> Cautionary band — Regime III not excluded</li>
+                <li><i class="legend-dot dot-red"></i><strong>+5 and above</strong> Regime III</li>
+              </ul>
+              <p class="example-note">+5 is the published threshold. The cautionary band is the tool's own warning margin, and both are adjustable.</p>
+            </div>
+          </div>
+
+          <div class="descriptor-row" id="desc-dmax">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg></span>
+              <p class="descriptor-row-name">Dmax</p>
+              <span class="tag tag-primary">Decision threshold</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and how it is calculated</p>
+              <p>
+                The longest straight-line distance between any two heavy atoms in the structure, in
+                nanometres — taken over every pair of atoms.
+              </p>
+              <details class="learn-more"><summary>Details</summary><p>Structures with more than 6,000 heavy atoms are randomly subsampled for speed, with a fixed random seed so repeat runs give identical results.</p></details>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>
+                It is the strictest geometric test of whether the cargo can sit inside a cavity
+                roughly 8 nm across. Exceeding it does not rule encapsulation out — that is what
+                structural organisation decides.
+              </p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">Threshold</p>
+              <div class="threshold-bar mini-threshold">
+                <div class="threshold-zone zone-green" style="left:0;width:66.7%"></div>
+                <div class="threshold-zone zone-red" style="left:66.7%;width:33.3%"></div>
+                <div class="threshold-marker" style="left:66.7%"></div>
+              </div>
+              <div class="threshold-axis"><span>0</span><span>8 nm</span><span>12+</span></div>
+              <ul class="rule-legend">
+                <li><i class="legend-dot dot-green"></i><strong>8 nm or less</strong> Fits the cavity → Regime I</li>
+                <li><i class="legend-dot dot-red"></i><strong>above 8 nm</strong> Oversized → resolved on structural organisation</li>
+              </ul>
+              <p class="example-note">For reference: lysozyme 4.6 nm, α-chymotrypsin 5.3 nm, human serum albumin 9.3 nm.</p>
+            </div>
+          </div>
+
+          <div class="descriptor-row" id="desc-organisation">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c3-3 3-6 0-9M8 20c3.5-4 3.5-9 0-16M12 18c3-3 3-6 0-9"/></svg></span>
+              <p class="descriptor-row-name">Structural organisation</p>
+              <span class="tag tag-primary">You supply this</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and where it comes from</p>
+              <p>
+                A qualitative classification of the cargo's architecture: compact globular, or
+                multidomain and conformationally flexible. You set it in the tool under
+                <strong>Cargo architecture</strong>.
+              </p>
+              <details class="learn-more"><summary>Details</summary><p>Conformational flexibility cannot be measured from a single static structure, so enCAGE does not try to infer it. Left unspecified, an oversized cargo is reported as unresolved rather than silently defaulting to Regime II.</p></details>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>
+                It is the only thing separating Regime II from a predicted non-encapsulation. A
+                multidomain protein with flexible interdomain linkers can repack as the cage closes;
+                a rigid single-domain protein of the same size cannot.
+              </p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">When it is used</p>
+              <p class="rule-freetext">
+                Only for cargo that passes the charge check and <strong>exceeds</strong> the ~8 nm
+                cavity. For anything that already fits, the value is ignored.
+              </p>
+            </div>
+          </div>
+
+          <div class="descriptor-row" id="desc-volratio">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/></svg></span>
+              <p class="descriptor-row-name">Cavity occupancy (volume ratio)</p>
+              <span class="tag tag-supporting">Context</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and how it is calculated</p>
+              <p>
+                The cargo's molecular volume divided by the cavity volume, with the lumen treated as
+                a 268 nm³ sphere about 8 nm across.
+              </p>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>
+                It puts the cargo's bulk on a common scale with the cage. High occupancy leaves
+                little room for water or for the cage to flex, which can reduce loading efficiency.
+              </p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">For reference</p>
+              <p class="rule-freetext">
+                No threshold — occupancy plays no part in the decision. Every published cargo, both
+                in-house and from the literature, sits between 0.03 and 0.28.
+              </p>
+            </div>
+          </div>
+
+          <div class="descriptor-row" id="desc-volume">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
+              <p class="descriptor-row-name">Molecular volume</p>
+              <span class="tag tag-supporting">Context</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and how it is calculated</p>
+              <p>
+                The physical volume the protein occupies, in nm³, before being expressed as a
+                fraction of the cavity.
+              </p>
+              <details class="learn-more"><summary>Details</summary><p>By default this is a fast grid-based van der Waals union approximation (0.9 Å spacing). It underestimates a true solvent-excluded volume, because no probe is rolled over the surface. The published values came from solvent-excluded surfaces in ChimeraX; if you have one, enter it under Advanced options and it is used verbatim.</p></details>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>It is what cavity occupancy is calculated from, and it lets cargos of different shapes be compared on one scale.</p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">For reference</p>
+              <p class="rule-freetext">Compare against the <strong>268 nm³</strong> cavity.</p>
+            </div>
+          </div>
+
+          <div class="descriptor-row" id="desc-lwt">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16 16 4l4 4L8 20Z"/><path d="m14 6 4 4M11 9l2 2M8 12l2 2" stroke-linecap="round"/></svg></span>
+              <p class="descriptor-row-name">Length × width × thickness</p>
+              <span class="tag tag-supporting">Context</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and how it is calculated</p>
+              <p>
+                The structure is rotated onto its principal axes by principal component analysis of
+                the coordinate covariance matrix; the extents along those axes give length, width
+                and thickness.
+              </p>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>
+                It shows the shape behind a single Dmax value — an elongated protein and a bulky one
+                can share the same maximum dimension while packing very differently.
+              </p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">For reference</p>
+              <p class="rule-freetext">No threshold. Read alongside Dmax and shape anisotropy.</p>
+            </div>
+          </div>
+
+          <div class="descriptor-row" id="desc-kappa">
+            <div class="descriptor-row-icon-col">
+              <span class="descriptor-icon-badge badge-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="4"/><rect x="13" y="9" width="9" height="6" rx="3"/></svg></span>
+              <p class="descriptor-row-name">Shape anisotropy (κ²)</p>
+              <span class="tag tag-supporting">Context</span>
+            </div>
+            <div>
+              <p class="col-heading">What it is, and how it is calculated</p>
+              <p>
+                A value from 0 (a perfect sphere) to 1 (a rod), from the same principal axes using
+                the standard relative-shape-anisotropy formula. It is independent of overall size.
+              </p>
+            </div>
+            <div>
+              <p class="col-heading">Why it matters</p>
+              <p>
+                It helps judge whether a large Dmax reflects genuine bulk, or an elongated shape
+                that might still thread into the cavity.
+              </p>
+            </div>
+            <div class="descriptor-rot">
+              <p class="col-heading">For reference</p>
+              <div class="threshold-bar mini-threshold">
+                <div class="threshold-marker" style="left:16%"></div>
+              </div>
+              <div class="threshold-axis"><span>0 = sphere</span><span>1 = rod</span></div>
+              <p class="example-note">Reported for interpretation only — it plays no part in the decision scheme.</p>
+            </div>
+          </div>
+
+        </div>
+
         <section class="category-section">
-          <p class="section-label">2. External validation from the literature</p>
-          <p class="regime-section-lede">We applied the same three descriptors to independently published cargo–ferritin systems.</p>
+          <p class="section-label">How the framework holds up against published systems</p>
+          <p class="regime-section-lede">
+            The same three descriptors were applied retrospectively to cargo–ferritin systems
+            reported by other groups. The descriptor axes transfer; the thresholds do not.
+          </p>
 
           <div class="validation-insight-grid">
             <div class="validation-insight">
               <span class="insight-icon insight-good"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <p class="insight-title insight-title-good">Steric compatibility transfers well</p>
-              <p>Cavity occupancy (volume ratio) predicts fit consistently across ferritin systems.</p>
+              <p class="insight-title insight-title-good">Steric compatibility transfers</p>
+              <p>Every published cargo occupies only a small fraction of the cavity (0.03–0.11), so size never separated success from failure in these datasets.</p>
             </div>
             <div class="validation-insight">
               <span class="insight-icon insight-warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 2 20h20Z" stroke-linejoin="round"/><path d="M12 9v4.5" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-              <p class="insight-title insight-title-warn">Electrostatic thresholds are system-specific</p>
-              <p>Charge remains the key determinant, but the direction and cutoff depend on how the cage assembles.</p>
+              <p class="insight-title insight-title-warn">Charge decides — but the cutoff is cage-specific</p>
+              <p>Electrostatics is the variable that separates loaded from unloaded cargo in every system. Where the boundary falls, and which sign is favourable, depends on how the cage assembles.</p>
               <div class="mini-system-bar">
                 <div class="mini-system-line"></div>
                 <div class="mini-system-dot" style="left:8%"></div>
@@ -1182,107 +903,95 @@
             </div>
             <div class="validation-insight">
               <span class="insight-icon insight-info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2v6L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-11V2"/><path d="M9 2h6"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="9.3" cy="18.4" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-              <p class="insight-title insight-title-info">Descriptors remain informative; labels may not transfer</p>
-              <p>Equine-calibrated regime labels don't always map directly onto other ferritin systems.</p>
+              <p class="insight-title insight-title-info">The regime labels are equine-specific</p>
+              <p>enCAGE's equine-calibrated labels diverge from the reported outcomes exactly where cage chemistry moves the boundary — which localises the disagreement rather than hiding it.</p>
             </div>
           </div>
 
-          <div class="validation-lower-grid">
-            <div class="validation-table-card">
-              <p class="section-label">Published examples</p>
-              <div class="validation-table-wrap">
-                <table class="validation-table">
-                  <thead>
-                    <tr><th>Cargo</th><th>Cage</th><th>Net charge<br/>(pH 7.4)</th><th>Reported outcome</th><th>Equine-rule regime</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Cytochrome c1 (chimeric)</td><td>AfFtn</td><td>+8.4</td><td>Encapsulated</td>
-                      <td><span class="example-regime-chip regime-3">III<sup>a</sup></span></td>
-                    </tr>
-                    <tr>
-                      <td>GFP (+36, supercharged)</td><td>AfFtn</td><td>+36</td><td>Encapsulated</td>
-                      <td><span class="example-regime-chip regime-3">III<sup>a</sup></span></td>
-                    </tr>
-                    <tr>
-                      <td>GFP</td><td>AfFtn</td><td>−7.6</td><td>Not encapsulated</td>
-                      <td><span class="example-regime-chip regime-1">I<sup>a</sup></span></td>
-                    </tr>
-                    <tr>
-                      <td>GFP (−30, supercharged)</td><td>AfFtn</td><td>−30</td><td>Not encapsulated</td>
-                      <td><span class="example-regime-chip regime-1">I<sup>a</sup></span></td>
-                    </tr>
-                    <tr>
-                      <td>[3Fe–4S] ferredoxin</td><td><em>E. coli</em> Bfr</td><td>−8.1</td><td>Encapsulated (4–6 per cage)</td>
-                      <td><span class="example-regime-chip regime-1">I<sup>b</sup></span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="footnote"><sup>a</sup> AfFtn assembles by co-forming around a sufficiently cationic cargo — the opposite mechanism to equine apoferritin's passive pH-cycling. So a cationic cargo flagged as off-pathway (Regime III) by the equine-calibrated rule can encapsulate cleanly in AfFtn, while a cargo that looks charge-compatible (Regime I) by the same rule can fail to encapsulate if it isn't cationic enough to trigger AfFtn's assembly.</p>
-              <p class="footnote"><sup>b</sup> This acidic cargo is anchored by a cage-specific hydrophobic pocket in Bfr, not by electrostatic complementarity — a reminder that steric fit alone doesn't guarantee the driving mechanism is charge-based.</p>
+          <div class="validation-table-card">
+            <p class="section-label">Published examples</p>
+            <div class="validation-table-wrap">
+              <table class="validation-table">
+                <thead>
+                  <tr><th>Cargo</th><th>Cage</th><th>Net charge<br/>(pH 7.4)</th><th>Occupancy</th><th>Reported outcome</th><th>Equine-rule prediction</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cytochrome <em>c</em></td><td>Chimeric AfFtn</td><td>+8.4</td><td>0.05</td><td>Encapsulated</td>
+                    <td><span class="example-regime-chip regime-3">III<sup>a</sup></span></td>
+                  </tr>
+                  <tr>
+                    <td>GFP (+36, supercharged)</td><td>AfFtn</td><td>+36</td><td>0.11</td><td>Encapsulated</td>
+                    <td><span class="example-regime-chip regime-3">III<sup>a</sup></span></td>
+                  </tr>
+                  <tr>
+                    <td>GFP</td><td>AfFtn</td><td>−7.6</td><td>0.11</td><td>Not encapsulated</td>
+                    <td><span class="example-regime-chip regime-1">I<sup>a</sup></span></td>
+                  </tr>
+                  <tr>
+                    <td>GFP (−30, supercharged)</td><td>AfFtn</td><td>−30</td><td>0.11</td><td>Not encapsulated</td>
+                    <td><span class="example-regime-chip regime-1">I<sup>a</sup></span></td>
+                  </tr>
+                  <tr>
+                    <td>[3Fe–4S] ferredoxin</td><td><em>E. coli</em> Bfr</td><td>−8.1</td><td>0.03</td><td>Encapsulated, 4–6 per cage</td>
+                    <td><span class="example-regime-chip regime-1">I<sup>b</sup></span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-
-            <div class="scatter-card">
-              <p class="section-label">Visual summary</p>
-              <p class="scatter-title">Charge vs. outcome<br>(across systems)</p>
-              <div class="scatter-chart">
-                <div class="scatter-axis-y">
-                  <span>+40</span><span>+20</span><span>+5</span><span>0</span><span>−10</span><span>−30</span><span>−40</span>
-                </div>
-                <div class="scatter-plot-col">
-                  <div class="scatter-plot">
-                    <div class="scatter-cutoff-line" style="top:47%"><span>Approx. equine<br>+5 cutoff</span></div>
-                    <div class="scatter-point enc" style="left:75%; top:10.6%" title="GFP (+36), AfFtn"><span class="scatter-label">GFP (+36)<br>(AfFtn)</span></div>
-                    <div class="scatter-point enc" style="left:75%; top:43.1%" title="Cytochrome c1, AfFtn"><span class="scatter-label">Cytochrome c1<br>(AfFtn)</span></div>
-                    <div class="scatter-point enc" style="left:75%; top:62.5%" title="Ferredoxin, Bfr"><span class="scatter-label">Ferredoxin<br>(Bfr)</span></div>
-                    <div class="scatter-point not" style="left:25%; top:61.9%" title="GFP, AfFtn"><span class="scatter-label">GFP<br>(AfFtn)</span></div>
-                    <div class="scatter-point not" style="left:25%; top:88.2%" title="GFP (−30), AfFtn"><span class="scatter-label">GFP (−30)<br>(AfFtn)</span></div>
-                  </div>
-                  <div class="scatter-axis-x"><span>Not encapsulated</span><span>Encapsulated</span></div>
-                </div>
-              </div>
-              <div class="scatter-legend">
-                <span><i class="legend-dot dot-green"></i>Encapsulated</span>
-                <span><i class="legend-dot dot-red"></i>Not encapsulated</span>
-              </div>
-            </div>
+            <p class="footnote"><sup>a</sup> AfFtn assembles <em>around</em> a sufficiently cationic cargo — the opposite mechanism to equine apoferritin, which reforms on neutralisation whether or not cargo is present. So a cationic cargo the equine rule flags as off-pathway can encapsulate cleanly in AfFtn, while one that looks charge-compatible can fail to load because it is not cationic enough to trigger assembly at all.</p>
+            <p class="footnote"><sup>b</sup> This acidic cargo is anchored by a cage-specific hydrophobic haem-binding pocket in Bfr rather than by electrostatic complementarity — an alternative binding mechanism that replaces charge complementarity entirely.</p>
           </div>
         </section>
 
-        <section class="category-section">
-          <p class="section-label">3. Key takeaways</p>
-          <div class="takeaway-grid">
-            <div class="takeaway-card">
-              <span class="takeaway-icon ta-green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></span>
-              <p class="takeaway-title ta-title-green">Regime I reproduces</p>
-              <p>Compact, charge-compatible proteins encapsulate across systems.</p>
+        <div class="closing-two-col">
+          <section class="card">
+            <div class="card-header"><h2>Where the thresholds come from</h2></div>
+            <div class="card-body prose">
+              <p>
+                The ~8 nm cavity diameter and 268 nm³ volume come from the reported structural
+                dimensions of the apoferritin nanocage. The +5 cationic cutoff and the default pH of
+                7.4 are calibrated on a small in-house cargo panel — equine apoferritin, pH-cycled
+                disassembly and reassembly — and the tool reproduces the experimentally assigned
+                regime for all three calibration cargos.
+              </p>
+              <p>
+                None of these values are hard-coded: pH and the cationic threshold are both editable
+                under <strong>Advanced</strong> in the tool, as are the net charge and the
+                solvent-excluded volume if you have better measurements of your own. That is
+                deliberate — the framework is meant to be re-tuned as more data accrue.
+              </p>
             </div>
-            <div class="takeaway-card">
-              <span class="takeaway-icon ta-orange"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h4l2-6 4 12 2-9 2 3h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <p class="takeaway-title ta-title-orange">Regime II remains useful</p>
-              <p>Oversized, flexible proteins are often accommodated — worth testing experimentally.</p>
-            </div>
-            <div class="takeaway-card">
-              <span class="takeaway-icon ta-red"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-              <p class="takeaway-title ta-title-red">Charge rules vary</p>
-              <p>Thresholds and even the direction of electrostatic preference are cage-dependent.</p>
-            </div>
-            <div class="takeaway-card">
-              <span class="takeaway-icon ta-indigo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2v6L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-11V2"/><path d="M9 2h6"/></svg></span>
-              <p class="takeaway-title ta-title-indigo">Validation is essential</p>
-              <p>enCAGE is a heuristic design aid. Always confirm predictions experimentally.</p>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <div class="callout-info examples-closing">
+          <section class="card important-card">
+            <div class="card-header"><h2>Important things to know</h2></div>
+            <div class="card-body">
+              <ul class="important-list">
+                <li>
+                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 7v10l7 4 7-4V7Z"/></svg></span>
+                  <div><p class="important-title">A heuristic, not a classifier</p><p>Treat a Regime II call as "worth testing", and a predicted non-encapsulation as an untested prediction rather than a hard exclusion.</p></div>
+                </li>
+                <li>
+                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg></span>
+                  <div><p class="important-title">One static structure</p><p>Flexibility, local charge distribution and residue burial are all invisible to it. Bring what you know about your protein to the call.</p></div>
+                </li>
+                <li>
+                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/></svg></span>
+                  <div><p class="important-title">One ferritin system</p><p>The descriptor axes appear to transfer across ferritin-family cages, but the thresholds are specific to equine apoferritin under pH cycling.</p></div>
+                </li>
+                <li>
+                  <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2v6L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-11V2"/><path d="M9 2h6"/></svg></span>
+                  <div><p class="important-title">Loading is not function</p><p>Successful encapsulation does not guarantee a working cargo — test activity and substrate accessibility, not just efficiency.</p></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <div class="callout-info">
           <span class="callout-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <p>These examples demonstrate how the same descriptors behave across different cargo–ferritin systems. Results may vary for other cages or assembly mechanisms — thresholds are adjustable in the tool.</p>
-          <button class="btn-citation examples-closing-btn" type="button" data-section="methods">
-            About the methods
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <p>Full methods, assumptions and experimental data are in the paper: <a href="https://doi.org/10.1039/d6me00126b" target="_blank" rel="noopener">doi:10.1039/d6me00126b</a>.</p>
         </div>
       </div>
     </section>
@@ -1314,6 +1023,11 @@
     </div>
   </div>
   <div class="footer-bottom">
+    <p class="footer-cite">
+      Li, H. &amp; Carmali, S. A descriptor-guided framework for protein encapsulation in
+      apoferritin nanocages. <em>Mol. Syst. Des. Eng.</em> 2026.
+      <a href="https://doi.org/10.1039/d6me00126b" target="_blank" rel="noopener">doi:10.1039/d6me00126b</a>
+    </p>
     <p>© 2026 Carmali Lab, School of Pharmacy, Queen's University Belfast.</p>
     <p class="footer-version" id="footerVersion" hidden></p>
   </div>

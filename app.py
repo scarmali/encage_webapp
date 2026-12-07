@@ -18,6 +18,8 @@ POST /api/analyze       -> multipart form: 'pdb_file' (upload) OR 'pdb_id'
                            'cationic_threshold', 'net_charge', 'ses_volume_a3',
                            'multidomain' ('true'/'false'; omit/blank -> unresolved
                            for oversized cargo, see encage_core.classify_regime)
+                           and 'chains' (comma-separated chain IDs; omit/blank ->
+                           every chain in the file)
 GET  /api/health        -> simple healthcheck for deployment platforms
 
 CORS
@@ -67,6 +69,19 @@ def _parse_tristate_bool(value):
     return None
 
 
+def _parse_chains(value):
+    """'A,B,C' -> ['A', 'B', 'C']; blank/missing -> None (use every chain).
+
+    A PDB entry often holds several copies of the same molecule in the
+    asymmetric unit, and descriptors computed over all of them describe the
+    crystal packing rather than the cargo. The manuscript analysed the chains
+    making up a single functional protein, so the caller can say which."""
+    if not value:
+        return None
+    ids = [c.strip() for c in re.split(r"[,\s]+", value) if c.strip()]
+    return ids or None
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -99,6 +114,7 @@ def api_analyze():
         net_charge_override = request.form.get("net_charge", type=float)
         volume_override = request.form.get("ses_volume_a3", type=float)
         multidomain = _parse_tristate_bool(request.form.get("multidomain"))
+        chains = _parse_chains(request.form.get("chains"))
 
         overrides = {}
         if net_charge_override is not None:
@@ -134,6 +150,7 @@ def api_analyze():
             cationic_threshold=cationic_threshold,
             overrides=overrides,
             multidomain=multidomain,
+            chains=chains,
         )
         return jsonify(result)
 

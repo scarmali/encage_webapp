@@ -35,7 +35,7 @@ from Bio.PDB import PDBParser
 # 1.0.0 is reserved for the release cited in the manuscript. Pre-publication
 # releases stay on 0.x, where the 0 major signals that thresholds and outputs
 # may still change.
-__version__ = "0.1.1"
+__version__ = "0.2.1"
 
 parser = PDBParser(QUIET=True)
 
@@ -72,6 +72,26 @@ class AnalysisError(Exception):
     pass
 
 
+def is_protein_residue(res):
+    """True for residues belonging to the polypeptide; False for waters, ions
+    and bound ligands.
+
+    The manuscript removed crystallographic water molecules, ions and bound
+    ligands before analysis, so they must not contribute to the geometry.
+    Standard residues carry a blank hetero flag. Residues that are covalently
+    part of the chain but stored as HETATM - selenomethionine and the like, and
+    the GFP-type chromophores formed by cyclisation of the protein's own
+    residues - are protein, and are kept by matching their name in THREE2ONE.
+
+    Used for BOTH the geometry and the sequence, so the two can never disagree
+    about what counts as the protein. Kept in lockstep with
+    ferritin_regime_predictor.is_protein_residue.
+    """
+    if res.id[0] == " ":
+        return True
+    return res.resname.strip() in THREE2ONE
+
+
 # --------------------------------------------------------------------------- #
 # Geometry
 # --------------------------------------------------------------------------- #
@@ -79,7 +99,8 @@ def load_structure_from_path(pdb_path, chains=None):
     """Parse a PDB file into heavy-atom coordinates.
 
     chains: optional iterable of chain IDs to restrict to (default: all chains).
-    HETATM records (ligands, waters, ions) are always excluded.
+    Waters, ions and bound ligands are always excluded; HETATM records that are
+    covalently part of the chain are kept (see is_protein_residue).
     """
     structure = parser.get_structure("protein", pdb_path)
     chain_set = set(chains) if chains is not None else None
@@ -88,7 +109,7 @@ def load_structure_from_path(pdb_path, chains=None):
         if atom.element == "H":
             continue
         residue = atom.get_parent()
-        if residue.id[0] != " ":
+        if not is_protein_residue(residue):     # waters, ions, bound ligands
             continue
         if chain_set is not None and residue.get_parent().id not in chain_set:
             continue
@@ -133,17 +154,96 @@ def relative_shape_anisotropy(eigvals):
 # --------------------------------------------------------------------------- #
 # Electrostatics
 # --------------------------------------------------------------------------- #
-def sequence_from_structure(structure):
+def sequence_from_structure(structure, chains=None):
+    """Single-letter sequence of the standard residues in `structure`.
+
+    chains: optional iterable of chain IDs, matching load_structure_from_path.
+    Must be applied here too - otherwise a chain-restricted analysis would take
+    its geometry from the selected chains but its net charge and molecular
+    weight from the whole file, which for a crystallographic multimer means a
+    charge several times too large.
+    """
     seq, unknown = [], []
+    chain_set = set(chains) if chains is not None else None
     for res in structure.get_residues():
-        if res.id[0] != " ":  # hetero / water
+        if chain_set is not None and res.get_parent().id not in chain_set:
             continue
-        aa = THREE2ONE.get(res.resname.strip())
-        if aa is None:
-            unknown.append(res.resname.strip())
+        if not is_protein_residue(res):
+            # Waters, ions and bound ligands are removed before analysis, so
+            # they are not "unknown residues" - don't report them as such.
+            continue
+        name = res.resname.strip()
+        aa = THREE2ONE.get(name)
+        if aa is None:            # a standard-flagged residue we don't know
+            unknown.append(name)
         elif aa != "":
             seq.append(aa)
+        # aa == "": part of the chain (e.g. a GFP chromophore) but contributes
+        # no standard ionisable groups, so it is counted as protein and skipped.
     return "".join(seq), sorted(set(unknown))
+
+
+def chain_sequences(structure):
+    """{chain id: single-letter sequence}, protein residues only.
+
+    Chains with no standard residues (a lone ion or ligand parked in its own
+    chain) are left out, so they cannot be mistaken for a second copy.
+    """
+    out = {}
+    for chain in structure.get_chains():
+        seq = []
+        for res in chain:
+            if not is_protein_residue(res):
+                continue
+            aa = THREE2ONE.get(res.resname.strip())
+            if aa:
+                seq.append(aa)
+        if seq:
+            out[chain.id] = "".join(seq)
+    return out
+
+
+def unselected_chain_note(structure, chains):
+    """Warn when a whole multi-chain file was analysed without chain selection.
+
+    Deposited asymmetric units often hold more than one copy of the cargo.
+    Measuring across all of them inflates both Dmax and the net charge, and
+    the result still reads as plausible -- deposited 1AO6 gives 11.8 nm against
+    the 9.3 nm of a single albumin, with nothing in the output to say why -- so
+    staying silent is the harmful case. Returns None when there is nothing to
+    warn about.
+    """
+    if chains:
+        return None
+    seqs = chain_sequences(structure)
+    if len(seqs) < 2:
+        return None
+
+    ids = sorted(seqs)
+    groups = {}
+    for cid in ids:
+        groups.setdefault(seqs[cid], []).append(cid)
+    repeated = sorted((g for g in groups.values() if len(g) > 1), key=lambda g: g[0])
+
+    msg = (
+        "No chains were specified, so all %d chains in this file were analysed "
+        "together (%s)." % (len(ids), ", ".join(ids))
+    )
+    if repeated:
+        msg += (
+            " Chains %s have identical sequences, so the file appears to hold "
+            "more than one copy of the same protein: Dmax and net charge are "
+            "measured across every copy and will be too large. Name the chains "
+            "of one functional protein to correct this."
+            % "; ".join("/".join(g) for g in repeated)
+        )
+    else:
+        msg += (
+            " If these are separate copies rather than one functional protein, "
+            "name the chains of a single copy -- Dmax and net charge are "
+            "measured across everything present."
+        )
+    return msg
 
 
 def net_charge(seq, pH, n_termini=1):
@@ -277,7 +377,7 @@ def analyze_pdb(pdb_path, stem, pH=None, cationic_threshold=None, overrides=None
     dmax_nm = dmax_A / 10.0
     kappa2 = relative_shape_anisotropy(eigvals)
 
-    seq, unknown_residues = sequence_from_structure(structure)
+    seq, unknown_residues = sequence_from_structure(structure, chains=chains)
     if overrides.get("net_charge") is not None:
         q = float(overrides["net_charge"])
         q_src = "provided"
@@ -305,6 +405,12 @@ def analyze_pdb(pdb_path, stem, pH=None, cationic_threshold=None, overrides=None
 
     regime_num, regime_label, notes = classify_regime(q, dmax_nm, vol_ratio, cfg, multidomain=multidomain)
 
+    # Put this first: if the wrong thing was measured, it matters more than
+    # anything the regime call has to say about it.
+    chain_note = unselected_chain_note(structure, chains)
+    if chain_note:
+        notes.insert(0, chain_note)
+
     if unknown_residues:
         notes.append(
             "Non-standard residues ignored in the charge calculation: " + ", ".join(unknown_residues)
@@ -312,6 +418,7 @@ def analyze_pdb(pdb_path, stem, pH=None, cationic_threshold=None, overrides=None
 
     return dict(
         protein=stem.upper(),
+        chains=sorted(chains) if chains else None,
         length_nm=round(L / 10, 2),
         width_nm=round(W / 10, 2),
         thickness_nm=round(T / 10, 2),

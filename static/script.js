@@ -31,6 +31,7 @@
   const chargeOverride = document.getElementById("chargeOverride");
   const volumeOverride = document.getElementById("volumeOverride");
   const multidomainInput = document.getElementById("multidomainInput");
+  const chainsInput = document.getElementById("chainsInput");
 
   const analyzeBtn = document.getElementById("analyzeBtn");
   const errorMsg = document.getElementById("errorMsg");
@@ -45,6 +46,7 @@
   const regimeBlurb = document.getElementById("regimeBlurb");
   const resultProtein = document.getElementById("resultProtein");
   const descriptorGrid = document.getElementById("descriptorGrid");
+  const unresolvedFix = document.getElementById("unresolvedFix");
 
   const API_BASE = window.ENCAGE_API_BASE || "";
 
@@ -79,6 +81,37 @@
     NE: ["Encapsulation via passive reassembly is not expected"],
   };
   const UNRESOLVED_LOADING = ["Outcome depends on multidomain flexibility, which is not yet specified"];
+
+  // Assays are tied to the regime: what you would actually run to confirm (or
+  // rule out) that particular assembly outcome, rather than one generic list.
+  const RECOMMENDED_ASSAYS = {
+    I: [
+      "Encapsulation efficiency (fluorescent labelling of the cargo)",
+      "Dynamic light scattering — expect a shift to a larger hydrodynamic diameter",
+      "TEM — confirm discrete, intact spherical nanocages",
+      "Cargo activity / function after loading",
+    ],
+    II: [
+      "Encapsulation efficiency — expect lower and more variable loading",
+      "Dynamic light scattering — check for intact cages with greater size heterogeneity",
+      "TEM — confirm cage integrity despite the oversized cargo",
+      "Adsorption control: incubate with pre-assembled cages, skipping the pH cycle",
+    ],
+    III: [
+      "TEM — look for irregular, dense clusters rather than discrete cages",
+      "Zeta potential — charge compensation by the cationic cargo makes assemblies less negative",
+      "Dynamic light scattering — check colloidal stability",
+      "Cargo activity — substrate accessibility is often lost in coacervates",
+    ],
+    NE: [
+      "Encapsulation efficiency, to test this untested branch of the framework",
+      "Dynamic light scattering — compare against native apoferritin",
+      "Adsorption control, to distinguish surface binding from true loading",
+    ],
+  };
+  const UNRESOLVED_ASSAYS = [
+    "Resolve the cargo's structural organisation first — the assays to run differ by outcome",
+  ];
 
   const GUIDANCE_NOTES = {
     I: "Begin with standard loading conditions (pH cycling). No special precautions expected.",
@@ -132,10 +165,19 @@
 
     // Margin pill: reuses the backend's own tentative/cautionary/unresolved
     // language in its notes, rather than inventing a numeric confidence score.
-    const isNearThreshold = /tentative|cautionary|close to|unresolved|specify multidomain/i.test(notes.join(" "));
+    const joinedNotes = notes.join(" ");
+    const isNearThreshold = /tentative|cautionary|close to|unresolved|specify multidomain/i.test(joinedNotes);
+    // A whole-file run on a multi-copy structure is a separate problem from
+    // being near a threshold: the descriptors may describe the crystal packing
+    // rather than the cargo, so the call must not read as "clear-cut".
+    const chainsUnspecified = /no chains were specified/i.test(joinedNotes);
     const marginPill = document.getElementById("reportMarginPill");
-    marginPill.textContent = isNearThreshold ? "Near a threshold — see notes below" : "Clear-cut call";
-    marginPill.className = `report-margin-pill ${isNearThreshold ? "caution" : "good"}`;
+    if (chainsUnspecified) {
+      marginPill.textContent = "Check the chains — see notes below";
+    } else {
+      marginPill.textContent = isNearThreshold ? "Near a threshold — see notes below" : "Clear-cut call";
+    }
+    marginPill.className = `report-margin-pill ${isNearThreshold || chainsUnspecified ? "caution" : "good"}`;
 
     // Checklist: three real comparisons against the actual thresholds used.
     const fitsCavity = data.dmax_nm !== null && data.dmax_nm <= 8.0;
@@ -143,10 +185,23 @@
       : data.net_charge >= data.cationic_threshold ? "bad"
       : data.net_charge >= data.cationic_warn_low ? "caution" : "good";
     const compactShape = data.kappa2 !== null && data.kappa2 < 0.33;
+    const isUnresolved = !isNumbered && data.regime_number !== "NE";
+
+    // The three checklist items are the framework's three descriptors, in the
+    // order the decision scheme evaluates them: charge, then sterics, then
+    // structural organisation.
+    const archStatus = data.multidomain === true ? "good" : data.multidomain === false ? "caution" : "unknown";
+    const archText = data.multidomain === true
+      ? "Multidomain / flexible — adaptive packing is plausible"
+      : data.multidomain === false
+      ? "Compact globular, single-domain — no route to repack"
+      : fitsCavity
+      ? "Architecture not needed — the cargo already fits"
+      : "Architecture not specified — needed to resolve this call";
     const checklist = [
-      { ok: fitsCavity ? "good" : "bad", text: fitsCavity ? "Compact enough to fit the cavity" : `Exceeds the ~8 nm cavity (Dmax ${fmt(data.dmax_nm, "nm")})` },
-      { ok: chargeStatus, text: chargeStatus === "good" ? "Charge is favourable" : chargeStatus === "caution" ? "Charge is in the cautionary band" : "Charge exceeds the cationic threshold" },
-      { ok: compactShape ? "good" : "caution", text: compactShape ? "Compact, near-spherical shape" : `Elongated shape (κ² = ${fmt(data.kappa2)})` },
+      { ok: chargeStatus, text: chargeStatus === "good" ? "Charge is compatible with the ferritin lumen" : chargeStatus === "caution" ? "Charge is in the cautionary cationic band" : "Charge exceeds the cationic threshold" },
+      { ok: fitsCavity ? "good" : "bad", text: fitsCavity ? "Fits within the ~8 nm cavity" : `Exceeds the ~8 nm cavity (Dmax ${fmt(data.dmax_nm, "nm")})` },
+      { ok: archStatus, text: archText },
     ];
     document.getElementById("reportChecklist").innerHTML = checklist.map((c) =>
       `<li class="status-${c.ok}"><span class="status-dot"></span>${c.text}</li>`
@@ -158,16 +213,22 @@
       : (LOADING_BEHAVIOR[data.regime_number] || UNRESOLVED_LOADING);
     document.getElementById("reportLoadingList").innerHTML = loadingItems.map((t) => `<li>${t}</li>`).join("");
 
+    // An unresolved call is the one case where the user can fix the result in
+    // one click, so offer the missing descriptor right where the gap shows up
+    // instead of sending them back into Advanced settings.
+    unresolvedFix.classList.toggle("hidden", !isUnresolved);
+
     // ---- why this prediction ----
-    const cavityPct = clamp((data.dmax_nm / 8.0) * 100, 0, 100);
+    const cavityPctRaw = (data.dmax_nm / 8.0) * 100;
+    const cavityPct = clamp(cavityPctRaw, 0, 100);
     const cavityColor = data.dmax_nm <= 6 ? "var(--regime1)" : data.dmax_nm <= 8 ? "var(--regime2)" : "var(--regime3)";
     const cavityFill = document.getElementById("gaugeCavityFill");
     cavityFill.style.width = cavityPct + "%";
     cavityFill.style.background = cavityColor;
     document.getElementById("gaugeCavityMarker").style.left = cavityPct + "%";
-    document.getElementById("statDmax").textContent = `${fmt(data.dmax_nm, "nm")} / 8.0 nm (${Math.round(cavityPct)}% of limit)`;
-    document.getElementById("statVolRatio").textContent = data.volume_ratio !== null ? `${Math.round(data.volume_ratio * 100)}%` : "—";
-    document.getElementById("statKappa").textContent = `${fmt(data.kappa2)} (${compactShape ? "compact" : "elongated"})`;
+    document.getElementById("statDmax").textContent = `${fmt(data.dmax_nm, "nm")} / 8.0 nm (${Math.round(cavityPctRaw)}% of the limit)`;
+    document.getElementById("statVolRatio").textContent = data.volume_ratio !== null
+      ? `${Math.round(data.volume_ratio * 100)}% of 268 nm³` : "—";
     const cavityNote = document.getElementById("cavityNote");
     if (data.dmax_nm <= 6) {
       cavityNote.textContent = "Sterically well within the ferritin cavity.";
@@ -176,8 +237,31 @@
       cavityNote.textContent = "Fits the cavity, but with limited spare room.";
       cavityNote.className = "why-note note-caution";
     } else {
-      cavityNote.textContent = "Exceeds the nominal cavity diameter.";
+      cavityNote.textContent = "Exceeds the nominal cavity diameter, so the call falls to structural organisation.";
       cavityNote.className = "why-note note-caution";
+    }
+
+    // Structural organisation: the user-supplied flag is the descriptor that
+    // matters; kappa-squared is reported alongside it as shape context only,
+    // since it plays no part in the decision scheme.
+    document.getElementById("statArchitecture").textContent = data.multidomain === true
+      ? "Multidomain / flexible"
+      : data.multidomain === false
+      ? "Single-domain / rigid"
+      : "Not specified";
+    document.getElementById("statKappa").textContent = `${fmt(data.kappa2)} (${compactShape ? "near-spherical" : "elongated"})`;
+    const architectureNote = document.getElementById("architectureNote");
+    if (fitsCavity) {
+      architectureNote.textContent = "Not consulted: this descriptor only applies to cargo larger than the cavity.";
+      architectureNote.className = "why-note";
+    } else if (data.multidomain === null || data.multidomain === undefined) {
+      architectureNote.textContent = "Needed to resolve this call — set the cargo architecture and re-run.";
+      architectureNote.className = "why-note note-caution";
+    } else {
+      architectureNote.textContent = data.multidomain
+        ? "Adaptive packing during reassembly may offset the steric limit."
+        : "Adaptive packing is not expected, so encapsulation is not predicted.";
+      architectureNote.className = data.multidomain ? "why-note note-caution" : "why-note note-caution";
     }
 
     const chargeRange = Math.max(10, Math.ceil(Math.abs(data.net_charge || 0)) + 1);
@@ -198,52 +282,12 @@
       chargeNote.className = "why-note note-caution";
     }
 
-    document.getElementById("overallRegimeBadge").className = `regime-badge ${meta.cls}`;
-    document.getElementById("overallRegimeRoman").textContent = meta.roman;
-    document.getElementById("overallRegimeText").textContent = data.regime_label;
-    const overallList = [
-      fitsCavity ? "No major steric limitations detected." : "Steric limitations are likely — oversized for the cavity.",
-      chargeStatus === "good" ? "Charge is favourable." : chargeStatus === "caution" ? "Moderate charge caution." : "Charge is strongly unfavourable.",
-    ];
-    document.getElementById("overallList").innerHTML = overallList.map((t) => `<li>${t}</li>`).join("");
-
     // ---- experimental recommendations ----
     document.getElementById("recOutcome").textContent = REGIME_BLURBS[data.regime_number] || UNRESOLVED_BLURB;
-    document.getElementById("recAssays").innerHTML = [
-      "Size Exclusion Chromatography (SEC)",
-      "Dynamic Light Scattering (DLS)",
-      "Transmission Electron Microscopy (TEM)",
-      "SDS-PAGE (loading analysis)",
-    ].map((t) => `<li>${t}</li>`).join("");
+    document.getElementById("recAssays").innerHTML =
+      (RECOMMENDED_ASSAYS[data.regime_number] || UNRESOLVED_ASSAYS).map((t) => `<li>${t}</li>`).join("");
     document.getElementById("recConcerns").textContent = notes.length ? notes.join(" ") : "No specific concerns flagged for this call.";
     document.getElementById("recNotes").textContent = GUIDANCE_NOTES[data.regime_number] || UNRESOLVED_GUIDANCE;
-
-    // ---- threshold comparison charts (zones from the actual thresholds used) ----
-    const dmaxMax = Math.max(10, Math.ceil(data.dmax_nm) + 1);
-    const setZone = (id, leftPct, widthPct) => {
-      const el = document.getElementById(id);
-      el.style.left = leftPct + "%";
-      el.style.width = widthPct + "%";
-    };
-    setZone("dmaxZoneGreen", 0, (6 / dmaxMax) * 100);
-    setZone("dmaxZoneYellow", (6 / dmaxMax) * 100, ((8 - 6) / dmaxMax) * 100);
-    setZone("dmaxZoneRed", (8 / dmaxMax) * 100, ((dmaxMax - 8) / dmaxMax) * 100);
-    const dmaxMarkerPct = clamp((data.dmax_nm / dmaxMax) * 100, 0, 100);
-    document.getElementById("dmaxMarker").style.left = dmaxMarkerPct + "%";
-    document.getElementById("dmaxMarkerValue").textContent = `${fmt(data.dmax_nm, "nm")} — Your protein`;
-    document.getElementById("dmaxAxisMax").textContent = `${dmaxMax.toFixed(1)} nm`;
-
-    const cR = chargeRange;
-    const warnPct = ((data.cationic_warn_low + cR) / (cR * 2)) * 100;
-    const threshPct = ((data.cationic_threshold + cR) / (cR * 2)) * 100;
-    setZone("chargeZoneGreen", 0, warnPct);
-    setZone("chargeZoneYellow", warnPct, threshPct - warnPct);
-    setZone("chargeZoneRed", threshPct, 100 - threshPct);
-    document.getElementById("chargeMarker").style.left = chargePct + "%";
-    document.getElementById("chargeMarkerValue").textContent = `${fmtSigned(data.net_charge)} — Your protein`;
-    document.getElementById("chargeAxisPh").textContent = fmt(data.ph);
-    document.getElementById("chargeAxisMin").textContent = -cR;
-    document.getElementById("chargeAxisMax").textContent = "+" + cR;
 
     // ---- scientific summary ----
     document.getElementById("scientificSummary").textContent =
@@ -263,13 +307,14 @@
       ["Length × width × thickness", `${fmt(data.length_nm)} × ${fmt(data.width_nm)} × ${fmt(data.thickness_nm)} nm`, "—", null],
       ["Volume ratio", fmt(data.volume_ratio), "1.00 = full cavity", data.volume_source],
       ["Molecular volume", fmt(data.volume_nm3, "nm³"), "268 nm³ cavity", data.volume_source],
+      ["Chains analysed", data.chains && data.chains.length ? data.chains.join(", ") : "all chains in the file", "—", null],
       ["Molecular weight", data.molecular_weight_kda !== null && data.molecular_weight_kda !== undefined ? `${data.molecular_weight_kda} kDa` : "—", "from sequence", null],
       ["Net charge (pH " + fmt(data.ph) + ")", fmt(data.net_charge), `cationic threshold ${fmt(data.cationic_threshold)}`, data.charge_source],
       ["Shape anisotropy (κ²)", fmt(data.kappa2), "0 = sphere, 1 = rod", null],
     ];
     if (data.dmax_nm > 8.0) {
       const mdLabel = data.multidomain === true ? "Yes" : data.multidomain === false ? "No" : "Not specified";
-      items.push(["Multidomain / flexible", mdLabel, "consulted only when oversized", null]);
+      items.push(["Structural organisation (multidomain / flexible)", mdLabel, "consulted only when oversized", null]);
     }
 
     descriptorGrid.innerHTML = items.map(([label, value, ref, source]) => `
@@ -311,6 +356,7 @@
     if (chargeOverride.value) form.append("net_charge", chargeOverride.value);
     if (volumeOverride.value) form.append("ses_volume_a3", volumeOverride.value);
     if (multidomainInput.value) form.append("multidomain", multidomainInput.value);
+    if (chainsInput.value.trim()) form.append("chains", chainsInput.value.trim());
 
     analyzeBtn.disabled = true;
     loading.classList.remove("hidden");
@@ -333,6 +379,15 @@
 
   analyzeBtn.addEventListener("click", () => runAnalysis());
 
+  // "Yes / no, it's rigid" on an unresolved result: fill in the missing
+  // structural-organisation flag and re-run the same input straight away.
+  unresolvedFix.querySelectorAll("button[data-multidomain]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      multidomainInput.value = btn.dataset.multidomain;
+      runAnalysis();
+    });
+  });
+
   // Picking an example pre-fills its known multidomain flag (so Advanced
   // settings shows the right default if opened) without auto-running —
   // the user still presses the shared Run button below.
@@ -340,6 +395,7 @@
     if (!exampleSelect.value) return;
     const opt = exampleSelect.selectedOptions[0];
     multidomainInput.value = (opt && opt.dataset.multidomain) || "";
+    chainsInput.value = (opt && opt.dataset.chains) || "";
   });
 
   // Deep link from the About > Examples page ("Run this example"): if
@@ -364,6 +420,7 @@
     pdbIdInput.value = "";
     exampleSelect.value = "";
     multidomainInput.value = "";
+    chainsInput.value = "";
     clearError();
     inputCard.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -380,6 +437,7 @@
       ["Volume (nm3)", d.volume_nm3],
       ["Volume ratio", d.volume_ratio],
       ["Volume source", d.volume_source],
+      ["Chains analysed", d.chains && d.chains.length ? d.chains.join(" ") : "all"],
       ["Molecular weight (kDa)", d.molecular_weight_kda],
       [`Net charge (pH ${d.ph})`, d.net_charge],
       ["Charge source", d.charge_source],
